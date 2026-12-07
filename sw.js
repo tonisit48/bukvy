@@ -1,5 +1,5 @@
-/* Service worker: офлайн-режим для «Букв» */
-const VERSION = 'bukvy-v2';
+﻿/* Service worker: офлайн-режим для «Букв» */
+const VERSION = 'bukvy-v3';
 const ASSETS = [
   "./",
   "./index.html",
