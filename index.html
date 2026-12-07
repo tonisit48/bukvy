@@ -472,37 +472,50 @@ function audioPath(kind, letter) {
   }
 }
 
-let currentAudio = null;
+const singleAudio = document.createElement('audio');
+singleAudio.preload = 'auto';
+document.body.appendChild(singleAudio);
+let audioSeq = 0;
+let audioCurrent = null; // текущая фраза: { id, resolve }
 
 function playFile(path) {
+  if (state.settings.muted) return Promise.resolve();
+  const id = ++audioSeq;
+  const prev = audioCurrent;
+  let called = false;
+  let timer = 0;
+
   return new Promise(resolve => {
-    let done = false;
-    let watchdog = 0;
     const finish = () => {
-      if (done) return;
-      done = true;
-      clearTimeout(watchdog);
-      if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } currentAudio = null; }
+      if (called) return;
+      called = true;
+      clearTimeout(timer);
+      if (audioCurrent && audioCurrent.id === id) audioCurrent = null;
       resolve();
     };
+    audioCurrent = { id, resolve: finish };
+
     try {
-      if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } }
-      const a = document.createElement('audio');
-      currentAudio = a;
-      a.src = path;
-      a.preload = 'auto';
-      a.onended = finish;
-      a.onerror = finish;
-      a.play().catch(finish);
-      watchdog = setTimeout(finish, 8000);
+      singleAudio.onended = finish;
+      singleAudio.onerror = finish;
+      singleAudio.src = path;
+      singleAudio.play().catch(finish);
+      timer = setTimeout(finish, 12000);
     } catch (e) { finish(); }
+
+    // прерванная фраза завершает своё await сразу, не рвёт новую
+    if (prev) prev.resolve();
   });
 }
 
 function stopSound() {
-  if (currentAudio) {
-    try { currentAudio.pause(); } catch (e) { /* ignore */ }
-    currentAudio = null;
+  if (singleAudio) {
+    try { singleAudio.pause(); } catch (e) { /* ignore */ }
+  }
+  if (audioCurrent) {
+    const c = audioCurrent;
+    audioCurrent = null;
+    c.resolve();
   }
 }
 
