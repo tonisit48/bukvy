@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff8e7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Буквы">
+<title>Буквы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffb300'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23fff8e7'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+  :root{
+    --bg:#fff8e7;
+    --ink:#3e2723;
+    --accent:#e05a2b;
+    --primary:#ffb300;
+    --card:#ffe0b2;
+    --ok:#b9f6ca;
+    --bad:#ffcdd2;
+    --muted:#8d6e63;
+  }
+  *{box-sizing:border-box}
+  html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-touch-callout:none;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+  [hidden]{display:none!important}
+
+  .screen{
+    position:relative;
+    flex:1 1 auto;
+    min-height:0;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(10px,3vh,28px);
+    text-align:center;
+  }
+  .screen.active{display:flex;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+
+  /* ---------- старт ---------- */
+  .logo{font-size:clamp(26px,8vw,48px);letter-spacing:.12em;color:var(--accent);opacity:.25;font-weight:800}
+  .title{font-size:clamp(40px,14vw,84px);margin:0;font-weight:800;letter-spacing:.02em;line-height:1}
+  .subtitle{margin:0;color:var(--muted);font-size:clamp(15px,4.4vw,20px)}
+  .btn{
+    min-height:56px;
+    padding:16px 32px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:clamp(20px,6vw,28px);
+    background:#fff;
+    box-shadow:0 6px 0 #00000012,inset 0 0 0 2px #00000008;
+    transition:transform .12s,box-shadow .12s;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #00000012}
+  .btn.primary{background:var(--primary);color:var(--ink);box-shadow:0 7px 0 #d99400}
+  .btn.primary:active{box-shadow:0 2px 0 #d99400}
+  .btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #00000018;font-size:clamp(16px,4.6vw,20px);min-height:48px;padding:12px 24px}
+  .btn.danger{background:var(--bad);box-shadow:0 6px 0 #e0a0a0;font-size:clamp(16px,4.6vw,20px);min-height:48px;padding:12px 24px}
+  .btn:disabled{opacity:.4}
+  .start-btn{min-width:min(78vw,420px)}
+  .progress{width:min(78vw,420px);display:flex;flex-direction:column;gap:8px;align-items:center}
+  .bar{width:100%;height:10px;border-radius:99px;background:#00000010;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .3s}
+  .progress span{font-size:clamp(13px,3.8vw,16px);color:var(--muted)}
+
+  .gear{
+    position:absolute;right:2px;bottom:2px;
+    width:48px;height:48px;border-radius:50%;
+    font-size:22px;color:var(--muted);opacity:.55;
+    display:grid;place-items:center;background:#00000008;
+  }
+  .gear.holding{opacity:1;animation:holdPulse 3s linear forwards}
+  @keyframes holdPulse{0%{box-shadow:0 0 0 0 #ffb30000}100%{box-shadow:0 0 0 10px #ffb30055}}
+
+  /* ---------- знакомство ---------- */
+  .repeat{
+    position:absolute;top:0;right:0;
+    width:52px;height:52px;border-radius:50%;
+    font-size:24px;background:#00000008;
+    display:grid;place-items:center;
+  }
+  .repeat:active{transform:scale(.94)}
+  .big-letter{font-size:clamp(120px,55vmin,340px);line-height:.9;font-weight:800;color:var(--accent)}
+  .picture{font-size:clamp(56px,26vmin,170px);line-height:1}
+  .word{font-size:clamp(18px,5vw,28px);color:var(--muted);font-weight:600}
+
+  /* ---------- найди букву ---------- */
+  .target{
+    width:clamp(56px,16vw,96px);aspect-ratio:1;border-radius:20px;
+    background:#fff;box-shadow:0 4px 0 #00000010;
+    display:grid;place-items:center;
+    font-size:clamp(30px,9vw,56px);font-weight:800;color:var(--accent);
+  }
+  .options{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(8px,2.5vw,16px);width:100%;
+    max-width:min(100%,78vh);margin-inline:auto;
+  }
+  .card{
+    aspect-ratio:1;border-radius:24px;border:5px solid #fff;
+    background:var(--card);color:var(--ink);
+    font-weight:800;font-size:clamp(40px,16vw,96px);
+    display:grid;place-items:center;
+    box-shadow:0 6px 0 #00000018;
+    transition:transform .12s,background .2s,box-shadow .12s;
+  }
+  .card:active{transform:translateY(4px);box-shadow:0 2px 0 #00000018}
+  .card.hint{animation:pulse 1s ease-in-out infinite;outline:4px solid var(--primary);outline-offset:-4px}
+  .card.wrong{background:var(--bad);animation:shake .35s ease}
+  .card.right{background:var(--ok);animation:pop .35s ease}
+  @keyframes pop{50%{transform:scale(1.08)}}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @keyframes pulse{50%{transform:scale(1.05)}}
+  .dots{display:flex;gap:10px}
+  .dots span{width:14px;height:14px;border-radius:50%;background:#00000012;transition:background .2s,transform .2s}
+  .dots span.done{background:var(--primary);transform:scale(1.15)}
+
+  /* ---------- награда ---------- */
+  .star{font-size:clamp(90px,32vmin,240px);line-height:1;animation:pop .5s ease}
+  .reward-letter{font-size:clamp(40px,12vmin,80px);font-weight:800;color:var(--accent);line-height:1}
+  .reward-text{font-size:clamp(18px,5vw,26px);font-weight:600}
+
+  /* ---------- обведи пальцем ---------- */
+  .trace-canvas-wrap{width:min(82vw,54vh);max-width:100%}
+  #traceCanvas{
+    width:100%;aspect-ratio:1;
+    border-radius:20px;background:#fff;
+    box-shadow:0 8px 24px #00000010;
+    touch-action:none;
+  }
+  .trace-bar{width:min(60vw,300px);height:10px;border-radius:99px;background:#00000010;overflow:hidden}
+  .trace-bar i{display:block;height:100%;width:0;background:#69db7c;border-radius:99px;transition:width .15s}
+
+  /* ---------- первый звук ---------- */
+  .card.pic{font-size:clamp(42px,11vw,64px)}
+  .card .emoji{display:block}
+  .card .lbl{font-size:clamp(11px,3.2vw,15px);color:var(--muted);font-weight:600;padding-top:5px}
+
+  /* ---------- карта ---------- */
+  #map{justify-content:flex-start;gap:clamp(8px,2vh,16px);padding-top:4px;overflow-y:auto}
+  .map-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .map-title{font-weight:700;font-size:clamp(16px,4.6vw,22px)}
+  .page-info{font-size:13px;color:var(--muted)}
+  .icon-btn{
+    width:48px;height:48px;border-radius:14px;background:#00000008;
+    display:grid;place-items:center;font-size:22px;font-weight:700;flex:0 0 auto;
+  }
+  .icon-btn:disabled{opacity:.25}
+  .map-grid{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.8vw,12px)}
+  .map-cell{
+    position:relative;aspect-ratio:1;border-radius:18px;background:#fff;
+    box-shadow:0 4px 0 #00000010;
+    font-size:clamp(26px,9vw,44px);font-weight:800;
+    display:grid;place-items:center;
+  }
+  .map-cell.learned{background:#fff3c4}
+  .map-cell.next{outline:3px dashed var(--primary);outline-offset:-3px}
+  .map-star{position:absolute;top:3px;right:5px;font-size:clamp(10px,3vw,15px);line-height:1}
+  .map-foot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+
+  /* ---------- родителям ---------- */
+  #parent{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0}
+  .parent-card{
+    width:100%;max-width:520px;margin:0 auto;
+    background:#fff;border-radius:24px;padding:20px;
+    display:flex;flex-direction:column;gap:14px;text-align:left;
+    box-shadow:0 8px 30px #00000010;
+  }
+  .parent-card h2{margin:0;font-size:22px}
+  .status{font-size:14px;color:var(--muted);margin:0;line-height:1.4}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
+  .row input[type=range]{width:55%}
+  .switch-row{display:flex;align-items:center;justify-content:space-between;font-size:16px;gap:12px}
+  .switch-row input{width:24px;height:24px}
+  .parent-card .btn{font-size:17px;padding:12px 20px;min-height:48px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    .screen{gap:8px}
+    .big-letter{font-size:clamp(90px,55vh,200px)}
+    .picture{font-size:clamp(40px,22vh,90px)}
+    .title{font-size:clamp(28px,10vh,48px)}
+    .logo,.subtitle{display:none}
+    .start-btn{min-width:min(60vw,360px)}
+  }
+</style>
+</head>
+<body>
+
+<!-- Старт -->
+<section id="start" class="screen active">
+  <div class="logo" aria-hidden="true">А · Б · В</div>
+  <h1 class="title">Буквы</h1>
+  <p class="subtitle">Учим буквы играя</p>
+  <button class="btn primary start-btn" id="startBtn" type="button">▶ Начать</button>
+  <div class="progress">
+    <div class="bar"><i id="startBar"></i></div>
+    <span id="startProgress">Выучено 0 из 33</span>
+  </div>
+  <button class="gear" id="startGear" type="button" aria-label="Настройки для родителей. Удерживайте 3 секунды.">⚙</button>
+</section>
+
+<!-- Знакомство -->
+<section id="intro" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="big-letter" id="introLetter">А</div>
+  <div class="picture" id="introPic">🍉</div>
+  <div class="word" id="introWord">арбуз</div>
+  <button class="btn primary" id="introNext" type="button">Продолжить ▸</button>
+</section>
+
+<!-- Найди букву -->
+<section id="find" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="target" id="findTarget" hidden>А</div>
+  <div class="options" id="options"></div>
+  <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<!-- Награда -->
+<section id="reward" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="star" id="rewardStar" aria-hidden="true">⭐</div>
+  <div class="reward-letter" id="rewardLetter">А</div>
+  <div class="reward-text" id="rewardText">Буква А выучена!</div>
+  <button class="btn primary" id="nextBtn" type="button">Дальше</button>
+  <button class="gear" id="rewardGear" type="button" aria-label="Настройки для родителей. Удерживайте 3 секунды.">⚙</button>
+</section>
+
+<!-- Обведи пальцем -->
+<section id="trace" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="trace-canvas-wrap">
+    <canvas id="traceCanvas" width="600" height="600"></canvas>
+  </div>
+  <div class="trace-bar"><i id="traceBar"></i></div>
+</section>
+
+<!-- Первый звук -->
+<section id="sound" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="target" id="soundTarget">М</div>
+  <div class="options" id="soundOptions"></div>
+  <div class="dots" id="soundDots" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<!-- Карта букв -->
+<section id="map" class="screen">
+  <div class="map-head">
+    <button class="icon-btn" id="mapPrev" type="button" aria-label="Предыдущая страница">←</button>
+    <div>
+      <div class="map-title">Буквы</div>
+      <div class="page-info" id="pageInfo">1 / 3</div>
+    </div>
+    <button class="icon-btn" id="mapNext" type="button" aria-label="Следующая страница">→</button>
+  </div>
+  <div class="map-grid" id="mapGrid"></div>
+  <div class="map-foot">
+    <button class="btn ghost" id="mapBack" type="button">Назад</button>
+    <button class="icon-btn" id="mapSettings" type="button" aria-label="Настройки">⚙</button>
+  </div>
+</section>
+
+<!-- Родителям -->
+<section id="parent" class="screen">
+  <div class="parent-card">
+    <h2>Для родителей</h2>
+    <button class="btn" id="testSound" type="button">🔊 Проверить звук</button>
+    <label class="switch-row">
+      <span>Звук</span>
+      <input type="checkbox" id="muteToggle">
+    </label>
+    <label class="switch-row">
+      <span>Первый звук</span>
+      <input type="checkbox" id="soundToggle">
+    </label>
+    <button class="btn danger" id="resetProgress" type="button">Сбросить прогресс</button>
+    <button class="btn ghost" id="parentBack" type="button">Назад</button>
+  </div>
+</section>
+
+<script>
+'use strict';
+
+/* ================= данные ================= */
+const LETTERS = [
+  { ch: 'А', sound: 'а', word: 'арбуз', emoji: '🍉', first: true },
+  { ch: 'Б', sound: 'б', word: 'банан', emoji: '🍌', first: true },
+  { ch: 'В', sound: 'в', word: 'виноград', emoji: '🍇', first: true },
+  { ch: 'Г', sound: 'г', word: 'гриб', emoji: '🍄', first: true },
+  { ch: 'Д', sound: 'д', word: 'дом', emoji: '🏠', first: true },
+  { ch: 'Е', sound: 'е', word: 'ель', emoji: '🌲', first: false },
+  { ch: 'Ё', sound: 'ё', word: 'ёж', emoji: '🦔', first: false },
+  { ch: 'Ж', sound: 'ж', word: 'жук', emoji: '🐞', first: true },
+  { ch: 'З', sound: 'з', word: 'зебра', emoji: '🦓', first: true },
+  { ch: 'И', sound: 'и', word: 'игрушка', emoji: '🧸', first: true },
+  { ch: 'Й', sound: 'й', word: 'йогурт', emoji: '🥣', first: true },
+  { ch: 'К', sound: 'к', word: 'кот', emoji: '🐱', first: true },
+  { ch: 'Л', sound: 'л', word: 'лиса', emoji: '🦊', first: true },
+  { ch: 'М', sound: 'м', word: 'мяч', emoji: '⚽', first: true },
+  { ch: 'Н', sound: 'н', word: 'нос', emoji: '👃', first: true },
+  { ch: 'О', sound: 'о', word: 'облако', emoji: '☁️', first: true },
+  { ch: 'П', sound: 'п', word: 'пингвин', emoji: '🐧', first: true },
+  { ch: 'Р', sound: 'р', word: 'рыба', emoji: '🐟', first: true },
+  { ch: 'С', sound: 'с', word: 'солнце', emoji: '☀️', first: true },
+  { ch: 'Т', sound: 'т', word: 'торт', emoji: '🎂', first: true },
+  { ch: 'У', sound: 'у', word: 'улитка', emoji: '🐌', first: true },
+  { ch: 'Ф', sound: 'ф', word: 'фонарь', emoji: '🔦', first: true },
+  { ch: 'Х', sound: 'х', word: 'хлеб', emoji: '🍞', first: true },
+  { ch: 'Ц', sound: 'ц', word: 'цыплёнок', emoji: '🐤', first: true },
+  { ch: 'Ч', sound: 'ч', word: 'часы', emoji: '⏰', first: true },
+  { ch: 'Ш', sound: 'ш', word: 'шар', emoji: '🎈', first: true },
+  { ch: 'Щ', sound: 'щ', word: 'щенок', emoji: '🐶', first: true },
+  { ch: 'Ъ', sound: '', word: '', emoji: '', first: false },
+  { ch: 'Ы', sound: 'ы', word: 'сыр', emoji: '🧀', first: false },
+  { ch: 'Ь', sound: '', word: '', emoji: '', first: false },
+  { ch: 'Э', sound: 'э', word: 'эскимо', emoji: '🍦', first: true },
+  { ch: 'Ю', sound: 'ю', word: 'юбка', emoji: '👗', first: false },
+  { ch: 'Я', sound: 'я', word: 'яблоко', emoji: '🍎', first: false },
+];
+
+const LETTER_BY_CH = Object.fromEntries(LETTERS.map(l => [l.ch, l]));
+const ALPHABET = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
+const ORDER = [
+  'А', 'О', 'У', 'И', 'Э', 'Ы',
+  'М', 'Н', 'Л', 'Р',
+  'П', 'Б', 'Т', 'Д', 'К', 'Г',
+  'Ф', 'В', 'С', 'З', 'Ш', 'Ж',
+  'Х', 'Ц', 'Ч', 'Щ',
+  'Й', 'Е', 'Ё', 'Ю', 'Я',
+  'Ь', 'Ъ',
+];
+const STORAGE_KEY = 'bukvy.v1';
+
+/* ================= состояние ================= */
+const state = {
+  learned: {},
+  stats: {},
+  settings: { muted: false, firstSound: true },
+  current: null,
+};
+let flow = 0;
+let round = null;
+let screenSay = null;
+let stage = 0; // 0 — intro, 1 — find, 2 — trace, 3 — first sound, 4 — done
+let introFlow = 0;
+let starting = false;
+let mapPage = 0;
+
+/* ================= утилиты ================= */
+const $ = id => document.getElementById(id);
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const delay = ms => new Promise(r => setTimeout(r, ms));
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+/* ================= хранилище ================= */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data || data.v !== 1) return;
+    if (data.learned && typeof data.learned === 'object') {
+      for (const ch of Object.keys(data.learned)) {
+        if (data.learned[ch] && LETTER_BY_CH[ch]) state.learned[ch] = true;
+      }
+    }
+    if (data.stats && typeof data.stats === 'object') {
+      for (const ch of Object.keys(data.stats)) {
+        const s = data.stats[ch];
+        if (LETTER_BY_CH[ch] && s && typeof s === 'object') {
+          state.stats[ch] = {
+            right: Number(s.right) || 0,
+            wrong: Number(s.wrong) || 0,
+          };
+        }
+      }
+    }
+    if (data.settings && typeof data.settings === 'object') {
+      state.settings.muted = !!data.settings.muted;
+      if (typeof data.settings.firstSound === 'boolean') state.settings.firstSound = data.settings.firstSound;
+    }
+  } catch (e) { /* битый прогресс — начинаем заново */ }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      v: 1,
+      learned: state.learned,
+      stats: state.stats,
+      settings: state.settings,
+    }));
+  } catch (e) { /* приватный режим и т.п. */ }
+}
+
+const learnedCount = () => ALPHABET.filter(ch => state.learned[ch]).length;
+const allLearned = () => learnedCount() === ALPHABET.length;
+
+function nextLetter() {
+  for (const ch of ORDER) if (!state.learned[ch]) return LETTER_BY_CH[ch];
+  const learned = ALPHABET.filter(ch => state.learned[ch]);
+  return LETTER_BY_CH[pick(learned.length ? learned : ALPHABET)];
+}
+
+function bumpStats(ch, kind) {
+  const s = state.stats[ch] || (state.stats[ch] = { right: 0, wrong: 0 });
+  s[kind] = (s[kind] || 0) + 1;
+  saveState();
+}
+/* ================= озвучка ================= */
+
+
+
+/* ================= записанная озвучка ================= */
+const VOICE_DIR = 'voice/';
+const AUDIO_RIGHT = ['Правильно.mp3', 'Молодец.mp3', 'Здорово.mp3'];
+const AUDIO_WRONG = ['Неправильно. Попробуй ещё раз!.mp3', 'Это не она.mp3'];
+const AUDIO_FIRST = ['Что начинается на эту букву.mp3', 'Какое слово начинается на эту букву.mp3'];
+
+function audioPath(kind, letter) {
+  const d = VOICE_DIR;
+  switch (kind) {
+    case 'hello': return d + 'Привет, давай учить буквы.mp3';
+    case 'right': return d + pick(['Правильно.mp3', 'Молодец.mp3', 'Здорово.mp3']);
+    case 'reward': return d + 'Молодец! Ты выучил новую букву!.mp3';
+    case 'intro': {
+      if (!letter) return null;
+      // Файлы записаны по конвенции: «Это буква М. Мяч.mp3», «Это буква Ь.mp3»
+      const w = letter.word ? letter.word.charAt(0).toUpperCase() + letter.word.slice(1) : '';
+      return d + 'Это буква ' + letter.ch + (w ? '. ' + w : '') + '.mp3';
+    }
+    case 'find': {
+      if (!letter) return null;
+      return d + 'Найди букву ' + letter.ch + '.mp3';
+    }
+    case 'hint': return d + pick(AUDIO_WRONG);
+    case 'trace': return null; // этап «нарисуй букву» выключен
+    case 'firstSound': return d + pick(AUDIO_FIRST);
+    case 'wrong': return d + pick(AUDIO_WRONG);
+    case 'allDone': return d + 'Молодец! Ты выучил новую букву!.mp3';
+    default: return null;
+  }
+}
+
+let currentAudio = null;
+
+function playFile(path) {
+  return new Promise(resolve => {
+    let done = false;
+    let watchdog = 0;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(watchdog);
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } currentAudio = null; }
+      resolve();
+    };
+    try {
+      if (currentAudio) { try { currentAudio.pause(); } catch (e) { /* ignore */ } }
+      const a = document.createElement('audio');
+      currentAudio = a;
+      a.src = path;
+      a.preload = 'auto';
+      a.onended = finish;
+      a.onerror = finish;
+      a.play().catch(finish);
+      watchdog = setTimeout(finish, 8000);
+    } catch (e) { finish(); }
+  });
+}
+
+function stopSound() {
+  if (currentAudio) {
+    try { currentAudio.pause(); } catch (e) { /* ignore */ }
+    currentAudio = null;
+  }
+}
+
+function say(kind, letter) {
+  if (state.settings.muted) return Promise.resolve();
+  const path = audioPath(kind, letter);
+  if (path) return playFile(path);
+  return Promise.resolve();
+}
+/* ================= экраны ================= */
+const screens = [...document.querySelectorAll('.screen')];
+
+function show(id) {
+  for (const s of screens) s.classList.toggle('active', s.id === id);
+  document.body.dataset.screen = id;
+}
+
+function renderStart() {
+  const n = learnedCount();
+  $('startProgress').textContent = `Выучено ${n} из ${ALPHABET.length}`;
+  $('startBar').style.width = `${(n / ALPHABET.length) * 100}%`;
+  $('startBtn').textContent = n === 0
+    ? '▶ Начать'
+    : (n >= ALPHABET.length ? '▶ Повторить' : '▶ Продолжить');
+}
+
+function renderIntro(l) {
+  $('introLetter').textContent = l.ch;
+  $('introPic').textContent = l.emoji || '';
+  $('introWord').textContent = l.word || '';
+  screenSay = { kind: 'intro', letter: l };
+}
+
+function pickDistractors(l) {
+  const add = (pool, arr) => {
+    for (const ch of arr) {
+      if (ch !== l.ch && LETTER_BY_CH[ch] && !pool.includes(ch)) pool.push(ch);
+    }
+    return pool;
+  };
+  const pool = [];
+  add(pool, Object.keys(state.learned));
+  if (pool.length < 2) {
+    const idx = ORDER.indexOf(l.ch);
+    if (idx > 0) add(pool, ORDER.slice(0, idx));
+  }
+  if (pool.length < 2) add(pool, ['О', 'У', 'М', 'И', 'К', 'Т']);
+  if (pool.length < 2) add(pool, ALPHABET);
+  return shuffle(pool).slice(0, 2);
+}
+
+function renderFind(l) {
+  const box = $('options');
+  box.innerHTML = '';
+  const target = $('findTarget');
+  target.textContent = l.ch;
+  target.hidden = state.settings.muted;
+
+  for (const ch of shuffle([l.ch, ...pickDistractors(l)])) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card';
+    b.textContent = ch;
+    b.dataset.ch = ch;
+    b.setAttribute('aria-label', `Буква ${ch}`);
+    b.addEventListener('click', () => onPick(ch, b));
+    box.append(b);
+  }
+  updateDots($('dots'), round ? round.correct : 0);
+  screenSay = { kind: 'find', letter: l };
+}
+
+function updateDots(el, n) {
+  el.querySelectorAll('span').forEach((d, i) => {
+    d.classList.toggle('done', i < n);
+  });
+}
+
+function renderReward(l, justAll) {
+  $('rewardLetter').textContent = l.ch;
+  $('rewardText').textContent = justAll
+    ? 'Все буквы выучены!'
+    : `Буква ${l.ch} выучена!`;
+}
+/* ================= урок ================= */
+function startLesson(l) {
+  const id = ++flow;
+  state.current = l;
+  renderIntro(l);
+  show('intro');
+  introFlow = id;
+  say('intro', l); // ждём нажатия «Продолжить»
+}
+
+function startFind(id, correctSoFar) {
+  round = { id, correct: correctSoFar || 0, wrong: 0, locked: false, cooldownUntil: 0 };
+  stage = 1;
+  renderFind(state.current);
+  show('find');
+  say('find', state.current, { interrupt: true });
+}
+
+async function onPick(ch, btn) {
+  if (!round || round.locked) return;
+  const l = state.current;
+  const id = round.id;
+
+  if (ch === l.ch) {
+    round.locked = true;
+    round.correct++;
+    btn.classList.add('right');
+    document.querySelectorAll('#options .card').forEach(b => b.classList.remove('hint'));
+    updateDots($('dots'), round.correct);
+    bumpStats(l.ch, 'right');
+
+    await say('right', null, { interrupt: true });
+    if (!round || round.id !== id) return;
+
+    if (round.correct >= 3) {
+      round = null;
+      nextStageOrReward();
+      return;
+    }
+    await delay(350);
+    if (!round || round.id !== id) return;
+    startFind(id, round.correct);
+    return;
+  }
+
+  if (Date.now() < round.cooldownUntil) return;
+  round.cooldownUntil = Date.now() + 500;
+  round.wrong++;
+  btn.classList.add('wrong');
+  setTimeout(() => btn.classList.remove('wrong'), 450);
+  bumpStats(l.ch, 'wrong');
+
+  if (round.wrong >= 2) {
+    const correctBtn = [...$('options').children].find(b => b.dataset.ch === l.ch);
+    if (correctBtn) correctBtn.classList.add('hint');
+    await say('hint', l, { interrupt: true });
+  } else {
+    await say('wrong', null, { interrupt: true });
+  }
+}
+
+function finishLesson() {
+  ++flow;
+  round = null;
+  const l = state.current;
+  const wasAll = allLearned();
+  state.learned[l.ch] = true;
+  saveState();
+  const justAll = !wasAll && allLearned();
+
+  renderReward(l, justAll);
+  show('reward');
+  screenSay = { kind: justAll ? 'allDone' : 'reward', letter: l };
+  say(screenSay.kind, l, { interrupt: true });
+  renderStart();
+}
+
+function startNext() {
+  startLesson(nextLetter());
+}
+
+/* ================= кнопки урока ================= */
+$('startBtn').addEventListener('click', async () => {
+  if (starting) return;
+  starting = true;
+  $('startBtn').disabled = true;
+  try {
+    await say('hello', null, { interrupt: false });
+    startNext();
+  } finally {
+    starting = false;
+    $('startBtn').disabled = false;
+  }
+});
+
+$('nextBtn').addEventListener('click', () => {
+  const btn = $('nextBtn');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  setTimeout(() => { btn.disabled = false; }, 600);
+  startNext();
+});
+
+$('introNext').addEventListener('click', () => {
+  if (document.body.dataset.screen !== 'intro') return;
+  if (flow !== introFlow) return;
+  introFlow = 0;
+  startFind(flow, 0);
+});
+
+document.querySelectorAll('[data-repeat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (screenSay) say(screenSay.kind, screenSay.letter, { interrupt: true });
+  });
+});
+/* ================= этапы урока ================= */
+function nextStageOrReward() {
+  const l = state.current;
+  if (TRACE_ENABLED && stage < 2) { stage = 2; startTrace(l); return; }
+  if (state.settings.firstSound && canFirstSound(l) && stage < 3) { stage = 3; startSound(l); return; }
+  stage = 4;
+  finishLesson();
+}
+
+const canFirstSound = l => l.first && l.emoji && l.word;
+
+/* ================= обведи пальцем ================= */
+const TRACE_ENABLED = false; // этап «нарисуй букву» пока выключен. поставить true — включить
+const TRACE_SIZE = 600;
+const TRACE_NEED = 0.5;
+let traceMask = null;
+let traceVisited = null;
+let traceTotal = 0;
+let traceDone = 0;
+let traceComplete = false;
+let traceFlow = 0;
+let traceStrokes = [];
+let traceMarking = false;
+let traceLast = null;
+
+function letterGlyph(ctx, ch, color, alpha) {
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.font = `900 ${TRACE_SIZE * 0.86}px system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(ch, TRACE_SIZE / 2, TRACE_SIZE / 2 + TRACE_SIZE * 0.04);
+  ctx.globalAlpha = 1;
+}
+
+function buildTraceMask(ch) {
+  const c = document.createElement('canvas');
+  c.width = TRACE_SIZE;
+  c.height = TRACE_SIZE;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, TRACE_SIZE, TRACE_SIZE);
+  letterGlyph(ctx, ch, '#000000', 1);
+  let img = null;
+  try { img = ctx.getImageData(0, 0, TRACE_SIZE, TRACE_SIZE); } catch (e) { return null; }
+  const mask = new Uint8Array(TRACE_SIZE * TRACE_SIZE);
+  let total = 0;
+  const data = img.data;
+  for (let p = 0, i = 0; i < data.length; i += 4, p++) {
+    if (data[i] < 128) { mask[p] = 1; total++; }
+  }
+  return { mask, total };
+}
+
+function startTrace(l) {
+  const id = ++flow;
+  round = null;
+  stage = 2;
+  const built = buildTraceMask(l.ch);
+  if (!built || built.total < 200) {
+    nextStageOrReward();
+    return;
+  }
+  traceMask = built.mask;
+  traceVisited = new Uint8Array(TRACE_SIZE * TRACE_SIZE);
+  traceTotal = built.total;
+  traceDone = 0;
+  traceComplete = false;
+  traceFlow = id;
+  traceStrokes = [];
+  traceMarking = false;
+  traceLast = null;
+
+  drawTraceBase();
+  $('traceBar').style.width = '0%';
+  screenSay = { kind: 'trace', letter: l };
+  show('trace');
+  say('trace', l, { interrupt: true });
+}
+
+function drawTraceBase() {
+  const canvas = $('traceCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, TRACE_SIZE, TRACE_SIZE);
+  ctx.fillStyle = '#fff8e7';
+  ctx.fillRect(0, 0, TRACE_SIZE, TRACE_SIZE);
+  letterGlyph(ctx, state.current.ch, '#ffe0b2', 1);
+}
+
+function tracePos(e) {
+  const canvas = $('traceCanvas');
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width) return { x: 0, y: 0 };
+  return {
+    x: clamp(Math.round((e.clientX - rect.left) * (TRACE_SIZE / rect.width)), 0, TRACE_SIZE - 1),
+    y: clamp(Math.round((e.clientY - rect.top) * (TRACE_SIZE / rect.height)), 0, TRACE_SIZE - 1),
+  };
+}
+
+function markTrace(x, y, r) {
+  const mask = traceMask, vis = traceVisited;
+  let added = 0;
+  const r2 = r * r;
+  for (let dy = -r; dy <= r; dy++) {
+    for (let dx = -r; dx <= r; dx++) {
+      if (dx * dx + dy * dy > r2) continue;
+      const px = x + dx, py = y + dy;
+      if (px < 0 || py < 0 || px >= TRACE_SIZE || py >= TRACE_SIZE) continue;
+      const p = py * TRACE_SIZE + px;
+      if (!vis[p]) {
+        vis[p] = 1;
+        if (mask[p]) added++;
+      }
+    }
+  }
+  return added;
+}
+
+function drawTrace() {
+  const canvas = $('traceCanvas');
+  const ctx = canvas.getContext('2d');
+  const l = state.current;
+  ctx.clearRect(0, 0, TRACE_SIZE, TRACE_SIZE);
+  ctx.fillStyle = '#fff8e7';
+  ctx.fillRect(0, 0, TRACE_SIZE, TRACE_SIZE);
+  const progress = Math.min(1, traceDone / traceTotal);
+  const done = progress > 0.99;
+  letterGlyph(ctx, l.ch, done ? '#69db7c' : '#ffe0b2', done ? 0.9 : 0.5 + progress * 0.5);
+  ctx.strokeStyle = '#e05a2b';
+  ctx.lineWidth = TRACE_SIZE * 0.075;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const stroke of traceStrokes) {
+    if (!stroke.length) continue;
+    ctx.beginPath();
+    ctx.moveTo(stroke[0][0], stroke[0][1]);
+    for (const pt of stroke.slice(1)) ctx.lineTo(pt[0], pt[1]);
+    ctx.stroke();
+  }
+}
+
+function onTraceMove(e) {
+  if (traceComplete || !traceMask) return;
+  const p = tracePos(e);
+  if (traceLast) {
+    traceStrokes[traceStrokes.length - 1].push([p.x, p.y]);
+  } else {
+    traceStrokes.push([[p.x, p.y]]);
+  }
+  traceDone += markTrace(p.x, p.y, 36);
+  drawTrace();
+  $('traceBar').style.width = `${Math.min(100, Math.round((traceDone / traceTotal) * 100))}%`;
+  if (traceDone / traceTotal >= TRACE_NEED && !traceComplete) {
+    traceComplete = true;
+    drawTrace();
+    say('right', null, { interrupt: true });
+    setTimeout(() => {
+      if (flow === traceFlow) nextStageOrReward();
+    }, 1300);
+  }
+  traceLast = p;
+}
+
+$('traceCanvas').addEventListener('pointerdown', e => {
+  if (!traceMask) return;
+  traceMarking = true;
+  traceLast = null;
+  onTraceMove(e);
+});
+$('traceCanvas').addEventListener('pointermove', e => {
+  if (traceMarking) onTraceMove(e);
+});
+$('traceCanvas').addEventListener('pointerup', () => {
+  traceMarking = false;
+  traceLast = null;
+});
+$('traceCanvas').addEventListener('pointercancel', () => {
+  traceMarking = false;
+  traceLast = null;
+});
+
+/* ================= первый звук ================= */
+let soundRound = null;
+
+function soundPool() {
+  return LETTERS.filter(x => x.emoji && x.word && x.first);
+}
+
+function startSound(l) {
+  const id = ++flow;
+  round = null;
+  stage = 3;
+  soundRound = { id, correct: 0, wrong: 0, locked: false, cooldownUntil: 0 };
+  renderSound(l);
+  screenSay = { kind: 'firstSound', letter: l };
+  show('sound');
+  say('firstSound', l, { interrupt: true });
+}
+
+function renderSound(l) {
+  const box = $('soundOptions');
+  box.innerHTML = '';
+  const target = $('soundTarget');
+  target.textContent = l.ch;
+  target.hidden = false; // фраза «Что начинается на эту букву» не называет букву — показываем её
+
+  const others = shuffle(soundPool().filter(x => x.ch !== l.ch)).slice(0, 2);
+  const opts = shuffle([l, ...others]);
+  for (const o of opts) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card pic';
+    b.dataset.ch = o.ch;
+    b.innerHTML = `<span class="emoji">${o.emoji}</span><span class="lbl">${o.word}</span>`;
+    b.setAttribute('aria-label', o.word);
+    b.addEventListener('click', () => onSoundPick(o.ch, b));
+    box.append(b);
+  }
+  updateDots($('soundDots'), soundRound ? soundRound.correct : 0);
+}
+
+async function onSoundPick(ch, btn) {
+  if (!soundRound || soundRound.locked) return;
+  const l = state.current;
+  const id = soundRound.id;
+
+  if (ch === l.ch) {
+    soundRound.locked = true;
+    soundRound.correct++;
+    btn.classList.add('right');
+    document.querySelectorAll('#soundOptions .card').forEach(b => b.classList.remove('hint'));
+    updateDots($('soundDots'), soundRound.correct);
+    bumpStats(l.ch, 'right');
+
+    await say('right', null, { interrupt: true });
+    if (!soundRound || soundRound.id !== id) return;
+
+    if (soundRound.correct >= 3) {
+      soundRound = null;
+      nextStageOrReward();
+      return;
+    }
+    await delay(350);
+    if (!soundRound || soundRound.id !== id) return;
+    soundRound.locked = false;
+    renderSound(l);
+    say('firstSound', l, { interrupt: true });
+    return;
+  }
+
+  if (Date.now() < soundRound.cooldownUntil) return;
+  soundRound.cooldownUntil = Date.now() + 500;
+  soundRound.wrong++;
+  btn.classList.add('wrong');
+  setTimeout(() => btn.classList.remove('wrong'), 450);
+  bumpStats(l.ch, 'wrong');
+
+  if (soundRound.wrong >= 2) {
+    const correctBtn = [...$('soundOptions').children].find(b => b.dataset.ch === l.ch);
+    if (correctBtn) correctBtn.classList.add('hint');
+    await say('hint', l, { interrupt: true });
+  } else {
+    await say('wrong', null, { interrupt: true });
+  }
+}
+
+/* ================= карта ================= */
+const MAP_PER_PAGE = 12;
+const MAP_PAGES = Math.ceil(ALPHABET.length / MAP_PER_PAGE);
+
+function openMap() {
+  stopSound();
+  if (!allLearned()) {
+    const idx = ALPHABET.indexOf(nextLetter().ch);
+    if (idx >= 0) mapPage = Math.floor(idx / MAP_PER_PAGE);
+  }
+  mapPage = clamp(mapPage, 0, MAP_PAGES - 1);
+  renderMap();
+  show('map');
+}
+
+function renderMap() {
+  const grid = $('mapGrid');
+  grid.innerHTML = '';
+  const start = mapPage * MAP_PER_PAGE;
+  const slice = ALPHABET.slice(start, start + MAP_PER_PAGE);
+  const nextCh = allLearned() ? '' : nextLetter().ch;
+
+  for (const ch of slice) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'map-cell';
+    if (state.learned[ch]) b.classList.add('learned');
+    if (ch === nextCh) b.classList.add('next');
+    b.innerHTML = `<span>${ch}</span>${state.learned[ch] ? '<span class="map-star">⭐</span>' : ''}`;
+    b.setAttribute('aria-label', `Буква ${ch}${state.learned[ch] ? ', выучена' : ''}`);
+    b.addEventListener('click', () => {
+      stopSound();
+      startLesson(LETTER_BY_CH[ch]);
+    });
+    grid.append(b);
+  }
+
+  $('mapPrev').disabled = mapPage === 0;
+  $('mapNext').disabled = mapPage >= MAP_PAGES - 1;
+  $('pageInfo').textContent = `${mapPage + 1} / ${MAP_PAGES}`;
+}
+
+$('mapPrev').addEventListener('click', () => { mapPage--; renderMap(); });
+$('mapNext').addEventListener('click', () => { mapPage++; renderMap(); });
+$('mapBack').addEventListener('click', () => { stopSound(); renderStart(); show('start'); });
+$('mapSettings').addEventListener('click', () => { renderParent(); show('parent'); });
+
+/* ================= родителям ================= */
+function renderParent() {
+  $('muteToggle').checked = !state.settings.muted;
+  $('soundToggle').checked = state.settings.firstSound;
+}
+
+$('muteToggle').addEventListener('change', e => {
+  state.settings.muted = !e.target.checked;
+  saveState();
+  if (state.settings.muted) stopSound();
+});
+
+$('soundToggle').addEventListener('change', e => {
+  state.settings.firstSound = e.target.checked;
+  saveState();
+});
+
+$('testSound').addEventListener('click', () => {
+  say('intro', LETTER_BY_CH['А']);
+});
+
+$('resetProgress').addEventListener('click', () => {
+  if (!confirm('Сбросить весь прогресс?')) return;
+  state.learned = {};
+  state.stats = {};
+  saveState();
+  mapPage = 0;
+  stopSound();
+  renderStart();
+  show('start');
+});
+
+$('parentBack').addEventListener('click', () => {
+  stopSound();
+  renderMap();
+  show('map');
+});
+/* ================= удержание и запуск ================= */
+function bindHold(el, ms, action) {
+  let timer = 0;
+  let active = false;
+
+  const start = e => {
+    if (e && e.button != null && e.button !== 0) return;
+    if (active) return;
+    active = true;
+    el.classList.add('holding');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = 0;
+      active = false;
+      el.classList.remove('holding');
+      action();
+    }, ms);
+  };
+
+  const cancel = () => {
+    active = false;
+    clearTimeout(timer);
+    timer = 0;
+    el.classList.remove('holding');
+  };
+
+  el.addEventListener('pointerdown', start);
+  el.addEventListener('pointerup', cancel);
+  el.addEventListener('pointercancel', cancel);
+  el.addEventListener('pointerleave', cancel);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+  });
+  el.addEventListener('keyup', e => {
+    if (e.key === 'Enter' || e.key === ' ') cancel();
+  });
+}
+
+function init() {
+  loadState();
+  renderStart();
+  show('start');
+
+  bindHold($('startGear'), 3000, openMap);
+  bindHold($('rewardGear'), 3000, openMap);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* https/локально может не работать */ });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if ((document.body.dataset.screen === 'find' && round && !round.locked) ||
+        document.body.dataset.screen === 'sound') {
+      if (screenSay) say(screenSay.kind, screenSay.letter);
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>
