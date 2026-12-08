@@ -1,5 +1,5 @@
 ﻿/* Service worker: офлайн-режим для «Букв» */
-const VERSION = 'bukvy-v3';
+const VERSION = 'bukvy-v8';
 const ASSETS = [
   "./",
   "./index.html",
@@ -80,7 +80,21 @@ const ASSETS = [
   "voice/\u042d\u0442\u043e \u0431\u0443\u043a\u0432\u0430 \u042d. \u042d\u0441\u043a\u0438\u043c\u043e.mp3",
   "voice/\u042d\u0442\u043e \u0431\u0443\u043a\u0432\u0430 \u042e. \u042e\u0431\u043a\u0430.mp3",
   "voice/\u042d\u0442\u043e \u0431\u0443\u043a\u0432\u0430 \u042f. \u042f\u0431\u043b\u043e\u043a\u043e.mp3",
-  "voice/\u042d\u0442\u043e \u043d\u0435 \u043e\u043d\u0430.mp3"
+  "voice/\u042d\u0442\u043e \u043d\u0435 \u043e\u043d\u0430.mp3",
+  "voice/\u041a\u0430\u043a\u0430\u044f \u0431\u0443\u043a\u0432\u0430 \u043f\u0435\u0440\u0432\u0430\u044f.mp3",
+  "voice/\u0421\u043e\u0431\u0435\u0440\u0438 \u0441\u043b\u043e\u0432\u043e \u0438\u0437 \u0431\u0443\u043a\u0432.mp3",
+  "voice/\u0414\u043e\u043c.mp3",
+  "voice/\u041a\u043e\u0442.mp3",
+  "voice/\u041d\u043e\u0441.mp3",
+  "voice/\u0421\u044b\u0440.mp3",
+  "voice/\u041c\u044f\u0447.mp3",
+  "voice/\u041b\u0443\u043a.mp3",
+  "voice/\u0421\u043e\u043a.mp3",
+  "voice/\u0421\u0443\u043f.mp3",
+  "voice/\u041a\u0438\u0442.mp3",
+  "voice/\u0428\u0430\u0440.mp3",
+  "voice/\u0416\u0443\u043a.mp3",
+  "voice/\u041b\u0435\u0432.mp3"
 ];
 
 self.addEventListener('install', (e) => {

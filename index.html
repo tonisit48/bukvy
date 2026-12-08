@@ -234,6 +234,61 @@
   }
   .menu-item:active{transform:translateY(3px)}
 
+  /* ---------- сложность и новые раунды ---------- */
+  .options.grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.8vw,10px);max-width:min(100%,78vh)}
+  .options.grid4 .card{aspect-ratio:1;border-width:4px;border-radius:18px;font-size:clamp(26px,9vw,52px);box-shadow:0 5px 0 #00000014}
+  .options.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(100%,72vh)}
+  .card.done{background:var(--ok);opacity:.45;box-shadow:none;transform:scale(.94)}
+  .card:disabled{cursor:default}
+  .reward-stars{font-size:clamp(22px,7vw,34px);color:#ffb300;letter-spacing:.08em;line-height:1;height:1.1em}
+  .reward-note{font-size:clamp(15px,4.4vw,20px);color:var(--accent);font-weight:800}
+  .map-star{letter-spacing:-.12em;font-size:clamp(8px,2.4vw,12px);top:4px;right:4px}
+  .diff-block{display:flex;flex-direction:column;gap:8px}
+  .diff-now{font-weight:800;color:var(--accent)}
+  .diff-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .diff-btn{min-height:44px;padding:6px 4px;border-radius:12px;background:var(--bg);font-size:clamp(11px,3.2vw,14px);font-weight:700;box-shadow:inset 0 0 0 2px #00000010}
+  .diff-btn.active{background:var(--primary);box-shadow:0 3px 0 #ca8b00}
+  .diff-btn:active{transform:translateY(2px)}
+
+  /* ---------- игры ---------- */
+  #games{justify-content:flex-start;gap:clamp(8px,2vh,16px);padding-top:4px;overflow-y:auto}
+  .games-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .game-card{
+    width:100%;max-width:520px;background:#fff;border-radius:24px;padding:20px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+    box-shadow:0 8px 30px #00000010;
+  }
+  .game-card:active{transform:translateY(3px)}
+  .game-card-icon{font-size:clamp(36px,10vw,56px);line-height:1}
+  .game-card-title{font-size:clamp(20px,5.4vw,26px);font-weight:800}
+  .game-card-sub{font-size:clamp(13px,3.8vw,16px);color:var(--muted)}
+  #first,#build{gap:clamp(6px,1.8vh,18px)}
+  .game-title{font-size:clamp(18px,5vw,26px);font-weight:800;color:var(--accent)}
+  .game-pic{font-size:clamp(76px,25vmin,170px);line-height:1}
+  .word-model{font-size:clamp(24px,7vw,40px);font-weight:800;letter-spacing:.18em;color:var(--muted);line-height:1}
+  .slots{display:flex;gap:clamp(6px,2vw,12px);justify-content:center}
+  .slot{
+    width:clamp(50px,14vw,76px);aspect-ratio:1;border-radius:16px;border:4px dashed #00000018;
+    background:#fff;display:grid;place-items:center;
+    font-size:clamp(28px,9vw,48px);font-weight:800;color:var(--accent);
+  }
+  .slot.filled{border-style:solid;border-color:#69db7c;background:#f1fff5}
+  .slot.next{border-color:var(--primary);animation:pulse 1.2s ease-in-out infinite}
+  .letter-tray{
+    display:flex;flex-wrap:wrap;justify-content:center;
+    gap:clamp(6px,2vw,10px);width:min(100%,360px);margin-inline:auto;
+  }
+  .tile{
+    width:clamp(64px,24vw,100px);aspect-ratio:1;border-radius:18px;border:4px solid #fff;
+    background:var(--card);font-size:clamp(26px,8.5vw,44px);font-weight:800;
+    display:grid;place-items:center;box-shadow:0 5px 0 #00000014;
+  }
+  .tile:active{transform:translateY(3px);box-shadow:0 2px 0 #00000014}
+  .tile.right{background:var(--ok);opacity:.55;box-shadow:none}
+  .tile:disabled{cursor:default}
+  .tile.wrong{background:var(--bad);animation:shake .35s ease}
+  .tile.hint{outline:4px solid var(--primary);outline-offset:-4px;animation:pulse 1s ease-in-out infinite}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   }
@@ -244,6 +299,29 @@
     .title{font-size:clamp(28px,10vh,48px)}
     .logo,.subtitle{display:none}
     .start-btn{min-width:min(60vw,360px)}
+    .target{width:52px;height:52px;border-radius:14px;font-size:28px}
+    .options,.options.four{max-width:min(100%,50vh)}
+    .options.grid4{max-width:min(100%,60vh)}
+    .options.grid4 .card{border-radius:14px;font-size:clamp(22px,7vw,40px)}
+    .card.pic{font-size:clamp(30px,8vh,44px)}
+    .dots span{width:10px;height:10px}
+    #games{gap:8px;padding-top:0}
+    .game-card{flex-direction:row;padding:10px 16px;gap:14px;text-align:left}
+    .game-card-icon{font-size:34px}
+    .game-card-sub{display:none}
+    .game-pic{font-size:clamp(44px,16vh,84px)}
+    .game-title{font-size:clamp(15px,4.6vh,20px)}
+    .word-model{font-size:clamp(18px,5vh,26px)}
+    .slot{width:clamp(40px,11vh,54px);border-width:3px;border-radius:12px;font-size:clamp(20px,6vh,32px)}
+    .tile{width:clamp(40px,11vh,54px);border-width:3px;border-radius:12px;font-size:clamp(20px,6vh,32px)}
+    #first,#build{gap:6px}
+    #first .game-title{font-size:clamp(13px,4vh,17px)}
+    #first .game-pic{font-size:clamp(34px,11vh,52px)}
+    #first .options,#first .options.four{max-width:min(100%,44vh)}
+    #first .options .card{font-size:clamp(26px,8vh,46px);border-width:4px}
+    #gameDone .star{display:none}
+    #gameDone .reward-letter{font-size:clamp(28px,10vh,48px)}
+    #gameDone .reward-text{font-size:clamp(16px,4.6vh,22px)}
   }
 </style>
 </head>
@@ -261,12 +339,13 @@
   </div>
   <div class="logo" aria-hidden="true">А · Б · В</div>
   <h1 class="title">Буквы</h1>
-  <p class="subtitle">Учим буквы играя</p>
+  <p class="subtitle" id="startSubtitle">Учим буквы играя</p>
   <button class="btn primary start-btn" id="startBtn" type="button">▶ Начать</button>
   <div class="progress">
     <div class="bar"><i id="startBar"></i></div>
     <span id="startProgress">Выучено 0 из 33</span>
   </div>
+  <button class="btn ghost" id="startGames" type="button">🎲 Игры</button>
   <button class="gear" id="startGear" type="button" aria-label="Настройки для родителей. Удерживайте 3 секунды.">⚙</button>
 </section>
 
@@ -301,8 +380,11 @@
   <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
   <div class="star" id="rewardStar" aria-hidden="true">⭐</div>
   <div class="reward-letter" id="rewardLetter">А</div>
+  <div class="reward-stars" id="rewardStars">★★★</div>
   <div class="reward-text" id="rewardText">Буква А выучена!</div>
+  <div class="reward-note" id="rewardNote" hidden></div>
   <button class="btn primary" id="nextBtn" type="button">Дальше</button>
+  <button class="btn ghost" id="restBtn" type="button" hidden>🏠 Домой</button>
   <button class="gear" id="rewardGear" type="button" aria-label="Настройки для родителей. Удерживайте 3 секунды.">⚙</button>
 </section>
 
@@ -321,6 +403,57 @@
   <div class="target" id="soundTarget">М</div>
   <div class="options" id="soundOptions"></div>
   <div class="dots" id="soundDots" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<!-- Игры: выбор -->
+<section id="games" class="screen">
+  <div class="games-head">
+    <button class="icon-btn" id="gamesBack" type="button" aria-label="Назад">←</button>
+    <div class="map-title">Игры</div>
+    <div class="icon-btn" aria-hidden="true" style="visibility:hidden"></div>
+  </div>
+  <p class="subtitle">Выбери игру</p>
+  <button class="game-card" id="gameFirstBtn" type="button">
+    <span class="game-card-icon">🔤</span>
+    <span class="game-card-title">Какая буква первая?</span>
+    <span class="game-card-sub">Послушай слово и выбери первую букву</span>
+  </button>
+  <button class="game-card" id="gameBuildBtn" type="button">
+    <span class="game-card-icon">🧩</span>
+    <span class="game-card-title">Собери слово</span>
+    <span class="game-card-sub">Собери слово из букв</span>
+  </button>
+</section>
+
+<!-- Игра: какая буква первая -->
+<section id="first" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="game-title">Какая буква первая?</div>
+  <div class="game-pic" id="firstPic">🏠</div>
+  <div class="options" id="firstOptions"></div>
+  <div class="dots" id="firstDots" aria-hidden="true"></div>
+</section>
+
+<!-- Игра: собери слово -->
+<section id="build" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="game-title">Собери слово</div>
+  <div class="game-pic" id="buildPic">🏠</div>
+  <div class="word-model" id="buildModel">ДОМ</div>
+  <div class="slots" id="buildSlots"></div>
+  <div class="letter-tray" id="buildTray"></div>
+  <div class="dots" id="buildDots" aria-hidden="true"></div>
+</section>
+
+<!-- Игра: готово -->
+<section id="gameDone" class="screen">
+  <div class="star" aria-hidden="true">⭐</div>
+  <div class="reward-letter" id="gameDoneIcon">🔤</div>
+  <div class="reward-stars" id="gameDoneStars">★★★</div>
+  <div class="reward-text" id="gameDoneText">Молодец!</div>
+  <button class="btn primary" id="gameAgain" type="button">Ещё</button>
+  <button class="btn ghost" id="gameToGames" type="button">🎲 В игры</button>
+  <button class="btn ghost" id="gameToHome" type="button">🏠 Домой</button>
 </section>
 
 <!-- Карта букв -->
@@ -353,6 +486,16 @@
       <span>Первый звук</span>
       <input type="checkbox" id="soundToggle">
     </label>
+    <div class="diff-block">
+      <div class="row"><span>Сложность</span><span class="diff-now" id="diffNow">Спокойно</span></div>
+      <div class="diff-btns">
+        <button class="diff-btn" data-level="1" type="button">Спокойно</button>
+        <button class="diff-btn" data-level="2" type="button">Уверенно</button>
+        <button class="diff-btn" data-level="3" type="button">Смело</button>
+      </div>
+      <p class="status" id="diffStatus">3 варианта, 3 верных.</p>
+    </div>
+    <p class="status" id="hardLetters">Трудных букв пока нет — отличная работа!</p>
     <button class="btn danger" id="resetProgress" type="button">Сбросить прогресс</button>
     <button class="btn ghost" id="parentBack" type="button">Назад</button>
   </div>
@@ -366,6 +509,7 @@
   </div>
   <button class="menu-item" id="menuHome" type="button">🏠 Домой</button>
   <button class="menu-item" id="menuMap" type="button">🗺 Карта букв</button>
+  <button class="menu-item" id="menuGames" type="button">🎲 Игры</button>
   <button class="menu-item" id="menuNext" type="button">▶ Учить дальше</button>
   <button class="menu-item" id="menuParent" type="button">⚙ Для родителей</button>
 </div>
@@ -423,11 +567,75 @@ const ORDER = [
 ];
 const STORAGE_KEY = 'bukvy.v1';
 
+/* Похожие по форме буквы — для дистракторов на высокой сложности */
+const SIMILAR = {
+  'А': ['Д', 'Л', 'М'],
+  'Б': ['В', 'Ь', 'Ъ', 'Е'],
+  'В': ['Б', 'З', 'Э'],
+  'Г': ['Т', 'П', 'Р'],
+  'Д': ['А', 'Л', 'Ц'],
+  'Е': ['Ё', 'Э', 'З'],
+  'Ё': ['Е', 'Ж', 'О'],
+  'Ж': ['Х', 'К', 'У'],
+  'З': ['В', 'Э', 'Е'],
+  'И': ['Й', 'Н', 'М', 'П'],
+  'Й': ['И', 'Н', 'Ц'],
+  'К': ['Ж', 'Х', 'Я'],
+  'Л': ['А', 'Д', 'П'],
+  'М': ['Н', 'И', 'Ш'],
+  'Н': ['М', 'И', 'П', 'Ц'],
+  'О': ['С', 'Э', 'Ю'],
+  'П': ['Н', 'Т', 'Г', 'Л'],
+  'Р': ['Ф', 'Ь', 'В'],
+  'С': ['О', 'Э', 'Е'],
+  'Т': ['Г', 'П', 'Ш'],
+  'У': ['Ч', 'О', 'И'],
+  'Ф': ['Р', 'В', 'Ы'],
+  'Х': ['Ж', 'К', 'У'],
+  'Ц': ['Ч', 'Щ', 'Н'],
+  'Ч': ['Ц', 'У', 'Ь'],
+  'Ш': ['Щ', 'Т', 'М'],
+  'Щ': ['Ш', 'Ц', 'Ч'],
+  'Ъ': ['Ь', 'Ы', 'Б'],
+  'Ы': ['Ь', 'Ъ', 'В'],
+  'Ь': ['Ъ', 'Ы', 'Б', 'Р'],
+  'Э': ['З', 'С', 'Е'],
+  'Ю': ['О', 'Н', 'У'],
+  'Я': ['Р', 'К', 'Л'],
+};
+
+const DIFF = {
+  1: { name: 'Спокойно', options: 3, need: 3, hintAt: 2, similar: false, grid: false, lower: false, traps: false },
+  2: { name: 'Уверенно', options: 4, need: 4, hintAt: 3, similar: false, grid: false, lower: false, traps: false },
+  3: { name: 'Смело', options: 4, need: 5, hintAt: 3, similar: true, grid: true, lower: true, traps: true },
+};
+
+const GRID_CELLS = 12;
+const GRID_TARGETS = 4;
+const SESSION_LIMIT = 5;
+const GAME_ROUNDS = 4;
+
+/* Слова с отдельной озвучкой для игр */
+const GAME_WORDS = [
+  { word: 'дом', emoji: '🏠' },
+  { word: 'кот', emoji: '🐱' },
+  { word: 'нос', emoji: '👃' },
+  { word: 'сыр', emoji: '🧀' },
+  { word: 'мяч', emoji: '⚽' },
+  { word: 'лук', emoji: '🧅' },
+  { word: 'сок', emoji: '🧃' },
+  { word: 'суп', emoji: '🍲' },
+  { word: 'кит', emoji: '🐋' },
+  { word: 'шар', emoji: '🎈' },
+  { word: 'жук', emoji: '🐞' },
+  { word: 'лев', emoji: '🦁' },
+];
+
 /* ================= состояние ================= */
 const state = {
   learned: {},
   stats: {},
-  settings: { muted: false, firstSound: true },
+  settings: { muted: false, firstSound: true, level: 0 },
   current: null,
 };
 let flow = 0;
@@ -437,6 +645,18 @@ let stage = 0; // 0 — intro, 1 — find, 2 — trace, 3 — first sound, 4 —
 let introFlow = 0;
 let starting = false;
 let mapPage = 0;
+let lessonNo = 0;
+let lessonWrong = 0;
+let cleanStreak = 0;
+let roughStreak = 0;
+let sessionLessons = 0;
+let levelUpNotice = false;
+let reviewPending = false;
+let reviewQueue = [];
+let reviewIndex = 0;
+let rewardMode = 'lesson';
+let game = null;
+let lastGameKind = 'first';
 
 /* ================= утилиты ================= */
 const $ = id => document.getElementById(id);
@@ -458,7 +678,7 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
-    if (!data || data.v !== 1) return;
+    if (!data || (data.v !== 1 && data.v !== 2)) return;
     if (data.learned && typeof data.learned === 'object') {
       for (const ch of Object.keys(data.learned)) {
         if (data.learned[ch] && LETTER_BY_CH[ch]) state.learned[ch] = true;
@@ -471,6 +691,7 @@ function loadState() {
           state.stats[ch] = {
             right: Number(s.right) || 0,
             wrong: Number(s.wrong) || 0,
+            last: Number(s.last) || 0,
           };
         }
       }
@@ -478,6 +699,8 @@ function loadState() {
     if (data.settings && typeof data.settings === 'object') {
       state.settings.muted = !!data.settings.muted;
       if (typeof data.settings.firstSound === 'boolean') state.settings.firstSound = data.settings.firstSound;
+      const lv = Number(data.settings.level);
+      if (lv >= 1 && lv <= 3) state.settings.level = lv;
     }
   } catch (e) { /* битый прогресс — начинаем заново */ }
 }
@@ -485,7 +708,7 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      v: 1,
+      v: 2,
       learned: state.learned,
       stats: state.stats,
       settings: state.settings,
@@ -502,9 +725,39 @@ function nextLetter() {
   return LETTER_BY_CH[pick(learned.length ? learned : ALPHABET)];
 }
 
+function defaultLevel() {
+  const n = learnedCount();
+  if (n >= 25) return 3;
+  if (n >= 5) return 2;
+  return 1;
+}
+
+function ensureLevel() {
+  const lv = Number(state.settings.level);
+  if (lv >= 1 && lv <= 3) state.settings.level = lv;
+  else state.settings.level = defaultLevel();
+}
+
+function levelConfig() {
+  return DIFF[state.settings.level] || DIFF[1];
+}
+
+function starsFor(ch) {
+  if (!state.learned[ch]) return 0;
+  const s = state.stats[ch];
+  if (!s) return 1;
+  const total = s.right + s.wrong;
+  if (!total) return 1;
+  const acc = s.right / total;
+  if (acc >= 0.9) return 3;
+  if (acc >= 0.7) return 2;
+  return 1;
+}
+
 function bumpStats(ch, kind) {
-  const s = state.stats[ch] || (state.stats[ch] = { right: 0, wrong: 0 });
+  const s = state.stats[ch] || (state.stats[ch] = { right: 0, wrong: 0, last: 0 });
   s[kind] = (s[kind] || 0) + 1;
+  s.last = Date.now();
   saveState();
 }
 /* ================= озвучка ================= */
@@ -536,6 +789,13 @@ function audioPath(kind, letter) {
     case 'hint': return d + pick(AUDIO_WRONG);
     case 'trace': return null; // этап «нарисуй букву» выключен
     case 'firstSound': return d + pick(AUDIO_FIRST);
+    case 'firstPrompt': return d + 'Какая буква первая.mp3';
+    case 'buildPrompt': return d + 'Собери слово из букв.mp3';
+    case 'word': {
+      if (!letter || !letter.word) return null;
+      const w = letter.word.charAt(0).toUpperCase() + letter.word.slice(1);
+      return d + w + '.mp3';
+    }
     case 'wrong': return d + pick(AUDIO_WRONG);
     case 'allDone': return d + 'Молодец! Ты выучил новую букву!.mp3';
     default: return null;
@@ -601,9 +861,18 @@ const screens = [...document.querySelectorAll('.screen')];
 function show(id) {
   for (const s of screens) s.classList.toggle('active', s.id === id);
   document.body.dataset.screen = id;
-  const showMenu = (id === 'start' || id === 'find' || id === 'sound' || id === 'reward');
+  const showMenu = (id === 'start' || id === 'find' || id === 'sound' || id === 'reward' ||
+    id === 'first' || id === 'build');
   const mb = document.getElementById('menuBtn');
   if (mb) mb.hidden = !showMenu;
+}
+
+function cancelFlow() {
+  ++flow;
+  round = null;
+  soundRound = null;
+  game = null;
+  stage = 0;
 }
 
 function renderStart() {
@@ -613,6 +882,7 @@ function renderStart() {
   $('startBtn').textContent = n === 0
     ? '▶ Начать'
     : (n >= ALPHABET.length ? '▶ Повторить' : '▶ Продолжить');
+  $('startSubtitle').textContent = 'Учим буквы играя · ' + levelConfig().name;
 }
 
 function renderIntro(l) {
@@ -622,43 +892,63 @@ function renderIntro(l) {
   screenSay = { kind: 'intro', letter: l };
 }
 
-function pickDistractors(l) {
-  const add = (pool, arr) => {
+function pickDistractors(l, count) {
+  const cfg = levelConfig();
+  const pool = [];
+  const add = arr => {
     for (const ch of arr) {
       if (ch !== l.ch && LETTER_BY_CH[ch] && !pool.includes(ch)) pool.push(ch);
     }
-    return pool;
   };
-  const pool = [];
-  add(pool, Object.keys(state.learned));
-  if (pool.length < 2) {
-    const idx = ORDER.indexOf(l.ch);
-    if (idx > 0) add(pool, ORDER.slice(0, idx));
-  }
-  if (pool.length < 2) add(pool, ['О', 'У', 'М', 'И', 'К', 'Т']);
-  if (pool.length < 2) add(pool, ALPHABET);
-  return shuffle(pool).slice(0, 2);
+  if (cfg.similar) add(shuffle(SIMILAR[l.ch] || []));
+  add(shuffle(Object.keys(state.learned)));
+  const idx = ORDER.indexOf(l.ch);
+  if (idx > 0) add(shuffle(ORDER.slice(0, idx)));
+  add(shuffle(ORDER));
+  add(shuffle(ALPHABET));
+  return pool.slice(0, count);
 }
 
 function renderFind(l) {
   const box = $('options');
+  const cfg = levelConfig();
+  const isGrid = !!(round && round.mode === 'grid');
+  box.className = 'options' + (isGrid ? ' grid4' : (cfg.options === 4 ? ' four' : ''));
   box.innerHTML = '';
+
   const target = $('findTarget');
   target.textContent = l.ch;
-  target.hidden = state.settings.muted;
+  // На «Спокойно» буква видна всегда; на сложных ступенях — только без звука.
+  target.hidden = state.settings.level >= 2 && !state.settings.muted;
 
-  for (const ch of shuffle([l.ch, ...pickDistractors(l)])) {
+  const cells = [];
+  if (isGrid) {
+    for (let i = 0; i < GRID_TARGETS; i++) cells.push(l.ch);
+    cells.push(...pickDistractors(l, GRID_CELLS - GRID_TARGETS));
+  } else {
+    cells.push(l.ch, ...pickDistractors(l, cfg.options - 1));
+  }
+
+  for (const ch of shuffle(cells)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card';
-    b.textContent = ch;
+    b.textContent = round && round.lower ? ch.toLowerCase() : ch;
     b.dataset.ch = ch;
     b.setAttribute('aria-label', `Буква ${ch}`);
     b.addEventListener('click', () => onPick(ch, b));
     box.append(b);
   }
-  updateDots($('dots'), round ? round.correct : 0);
+  setDots($('dots'), round ? round.need : cfg.need, round ? round.correct : 0);
   screenSay = { kind: 'find', letter: l };
+}
+
+function setDots(el, total, done) {
+  if (el.children.length !== total) {
+    el.innerHTML = '';
+    for (let i = 0; i < total; i++) el.append(document.createElement('span'));
+  }
+  updateDots(el, done);
 }
 
 function updateDots(el, n) {
@@ -668,14 +958,32 @@ function updateDots(el, n) {
 }
 
 function renderReward(l, justAll) {
-  $('rewardLetter').textContent = l.ch;
-  $('rewardText').textContent = justAll
-    ? 'Все буквы выучены!'
-    : `Буква ${l.ch} выучена!`;
+  const stars = rewardMode === 'review' ? 3 : starsFor(l.ch);
+  $('rewardLetter').textContent = rewardMode === 'review' ? '🔁' : l.ch;
+  $('rewardStars').textContent = '★'.repeat(stars) + '☆'.repeat(Math.max(0, 3 - stars));
+  $('rewardText').textContent = rewardMode === 'review'
+    ? 'Повторение готово! Молодец!'
+    : (justAll ? 'Все буквы выучены!' : `Буква ${l.ch} выучена!`);
+
+  const note = $('rewardNote');
+  if (levelUpNotice && rewardMode !== 'review') {
+    note.hidden = false;
+    note.textContent = `Новый уровень: ${levelConfig().name} 🚀`;
+  } else {
+    note.hidden = true;
+    note.textContent = '';
+  }
+  $('restBtn').hidden = sessionLessons < SESSION_LIMIT || rewardMode === 'review';
 }
 /* ================= урок ================= */
 function startLesson(l) {
   const id = ++flow;
+  lessonNo++;
+  lessonWrong = 0;
+  round = null;
+  soundRound = null;
+  game = null;
+  stage = 0;
   state.current = l;
   renderIntro(l);
   show('intro');
@@ -684,7 +992,22 @@ function startLesson(l) {
 }
 
 function startFind(id, correctSoFar) {
-  round = { id, correct: correctSoFar || 0, wrong: 0, locked: false, cooldownUntil: 0 };
+  const cfg = levelConfig();
+  const variant = cfg.grid && lessonNo % 2 === 0
+    ? 'grid'
+    : (cfg.lower && lessonNo % 2 === 1 ? 'lower' : 'find');
+  const isGrid = variant === 'grid';
+  round = {
+    id,
+    correct: correctSoFar || 0,
+    wrong: 0,
+    locked: false,
+    cooldownUntil: 0,
+    need: isGrid ? GRID_TARGETS : cfg.need,
+    hintAt: cfg.hintAt,
+    mode: isGrid ? 'grid' : 'find',
+    lower: variant === 'lower',
+  };
   stage = 1;
   renderFind(state.current);
   show('find');
@@ -697,17 +1020,41 @@ async function onPick(ch, btn) {
   const id = round.id;
 
   if (ch === l.ch) {
-    round.locked = true;
+    if (btn && btn.disabled) return;
+    const isGrid = round.mode === 'grid';
+    if (!isGrid) round.locked = true;
     round.correct++;
-    btn.classList.add('right');
+    if (btn) {
+      btn.classList.add('right');
+      if (isGrid) { btn.disabled = true; btn.classList.add('done'); }
+    }
     document.querySelectorAll('#options .card').forEach(b => b.classList.remove('hint'));
-    updateDots($('dots'), round.correct);
+    setDots($('dots'), round.need, round.correct);
     bumpStats(l.ch, 'right');
+
+    if (isGrid) {
+      if (round.correct >= round.need) {
+        round.locked = true;
+        round = null;
+        await say('right', null, { interrupt: true });
+        if (document.body.dataset.screen === 'find') nextStageOrReward();
+      }
+      return;
+    }
 
     await say('right', null, { interrupt: true });
     if (!round || round.id !== id) return;
 
-    if (round.correct >= 3) {
+    if (round.mode === 'review') {
+      round = null;
+      reviewIndex++;
+      await delay(550);
+      if (document.body.dataset.screen !== 'find') return;
+      startReviewRound();
+      return;
+    }
+
+    if (round.correct >= round.need) {
       round = null;
       nextStageOrReward();
       return;
@@ -721,12 +1068,15 @@ async function onPick(ch, btn) {
   if (Date.now() < round.cooldownUntil) return;
   round.cooldownUntil = Date.now() + 500;
   round.wrong++;
-  btn.classList.add('wrong');
-  setTimeout(() => btn.classList.remove('wrong'), 450);
+  lessonWrong++;
+  if (btn) {
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
   bumpStats(l.ch, 'wrong');
 
-  if (round.wrong >= 2) {
-    const correctBtn = [...$('options').children].find(b => b.dataset.ch === l.ch);
+  if (round.wrong >= round.hintAt) {
+    const correctBtn = [...$('options').children].find(b => b.dataset.ch === l.ch && !b.disabled);
     if (correctBtn) correctBtn.classList.add('hint');
     await say('hint', l, { interrupt: true });
   } else {
@@ -739,10 +1089,31 @@ function finishLesson() {
   round = null;
   const l = state.current;
   const wasAll = allLearned();
+  const isNew = !state.learned[l.ch];
   state.learned[l.ch] = true;
   saveState();
   const justAll = !wasAll && allLearned();
 
+  levelUpNotice = false;
+  if (isNew) {
+    sessionLessons++;
+    if (lessonWrong === 0) cleanStreak++; else cleanStreak = 0;
+    if (lessonWrong >= 3) roughStreak++; else roughStreak = 0;
+
+    if (cleanStreak >= 3 && state.settings.level < 3) {
+      state.settings.level++;
+      cleanStreak = 0;
+      levelUpNotice = true;
+      saveState();
+    } else if (roughStreak >= 2 && state.settings.level > 1) {
+      state.settings.level--;
+      roughStreak = 0;
+      saveState();
+    }
+  }
+
+  reviewPending = isNew && !allLearned() && learnedCount() % 5 === 0;
+  rewardMode = 'lesson';
   renderReward(l, justAll);
   show('reward');
   screenSay = { kind: justAll ? 'allDone' : 'reward', letter: l };
@@ -754,13 +1125,68 @@ function startNext() {
   startLesson(nextLetter());
 }
 
+/* ================= повторение ================= */
+function startReview() {
+  reviewPending = false;
+  const learned = Object.keys(state.learned).filter(ch =>
+    LETTER_BY_CH[ch] && (!state.current || ch !== state.current.ch));
+  if (learned.length < 2) { startNext(); return; }
+
+  const ranked = learned.slice().sort((a, b) => {
+    const sa = starsFor(a);
+    const sb = starsFor(b);
+    if (sa !== sb) return sa - sb;
+    return ((state.stats[b] && state.stats[b].last) || 0) - ((state.stats[a] && state.stats[a].last) || 0);
+  });
+  reviewQueue = ranked.slice(0, Math.min(4, ranked.length));
+  reviewIndex = 0;
+  startReviewRound();
+}
+
+function startReviewRound() {
+  if (reviewIndex >= reviewQueue.length) { finishReview(); return; }
+  const l = LETTER_BY_CH[reviewQueue[reviewIndex]];
+  const id = ++flow;
+  state.current = l;
+  round = {
+    id,
+    correct: 0,
+    wrong: 0,
+    locked: false,
+    cooldownUntil: 0,
+    need: 1,
+    hintAt: 1,
+    mode: 'review',
+    lower: false,
+  };
+  renderFind(l);
+  show('find');
+  say('find', l, { interrupt: true });
+}
+
+function finishReview() {
+  rewardMode = 'review';
+  levelUpNotice = false;
+  const l = state.current;
+  renderReward(l, false);
+  show('reward');
+  screenSay = { kind: 'right', letter: l };
+  say('right', l, { interrupt: true });
+  renderStart();
+}
+
 /* ================= кнопки урока ================= */
 $('startBtn').addEventListener('click', async () => {
   if (starting) return;
   starting = true;
+  const id = ++flow;
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
   $('startBtn').disabled = true;
   try {
     await say('hello', null, { interrupt: false });
+    if (id !== flow) return;
     startNext();
   } finally {
     starting = false;
@@ -773,7 +1199,26 @@ $('nextBtn').addEventListener('click', () => {
   if (btn.disabled) return;
   btn.disabled = true;
   setTimeout(() => { btn.disabled = false; }, 600);
+  if (rewardMode === 'review') {
+    rewardMode = 'lesson';
+    startNext();
+    return;
+  }
+  if (reviewPending) {
+    startReview();
+    return;
+  }
   startNext();
+});
+
+$('restBtn').addEventListener('click', () => {
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
+  stopSound();
+  cancelFlow();
+  renderStart();
+  show('start');
 });
 
 $('introNext').addEventListener('click', () => {
@@ -785,7 +1230,12 @@ $('introNext').addEventListener('click', () => {
 
 document.querySelectorAll('[data-repeat]').forEach(btn => {
   btn.addEventListener('click', () => {
-    if (screenSay) say(screenSay.kind, screenSay.letter, { interrupt: true });
+    if (!screenSay) return;
+    if (screenSay.kind === 'word' && game) {
+      if (!game.betweenRounds) playGameWord();
+      return;
+    }
+    say(screenSay.kind, screenSay.letter, { interrupt: true });
   });
 });
 
@@ -798,6 +1248,10 @@ document.getElementById('menuClose').addEventListener('click', closeMenu);
 document.getElementById('menuHome').addEventListener('click', () => {
   closeMenu();
   stopSound();
+  cancelFlow();
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
   renderStart();
   show('start');
 });
@@ -805,17 +1259,59 @@ document.getElementById('menuMap').addEventListener('click', () => {
   closeMenu();
   openMap();
 });
+document.getElementById('menuGames').addEventListener('click', () => {
+  closeMenu();
+  openGames();
+});
 document.getElementById('menuNext').addEventListener('click', () => {
   closeMenu();
   const s = document.body.dataset.screen;
-  if (s === 'start' || s === 'reward') startNext();
+  if (s === 'start') { startNext(); return; }
+  if (s !== 'reward') return;
+  if (rewardMode === 'review') {
+    rewardMode = 'lesson';
+    startNext();
+  } else if (reviewPending) {
+    startReview();
+  } else {
+    startNext();
+  }
   // на find/sound остаёмся на текущем уроке
 });
 document.getElementById('menuParent').addEventListener('click', () => {
   closeMenu();
   stopSound();
+  cancelFlow();
   renderParent();
   show('parent');
+});
+
+$('startGames').addEventListener('click', openGames);
+$('gamesBack').addEventListener('click', () => {
+  stopSound();
+  cancelFlow();
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
+  renderStart();
+  show('start');
+});
+$('gameFirstBtn').addEventListener('click', () => startGame('first'));
+$('gameBuildBtn').addEventListener('click', () => startGame('build'));
+$('gameAgain').addEventListener('click', () => startGame(lastGameKind));
+$('gameToGames').addEventListener('click', () => {
+  stopSound();
+  cancelFlow();
+  show('games');
+});
+$('gameToHome').addEventListener('click', () => {
+  stopSound();
+  cancelFlow();
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
+  renderStart();
+  show('start');
 });
 /* ================= этапы урока ================= */
 function nextStageOrReward() {
@@ -1005,11 +1501,48 @@ function soundPool() {
   return LETTERS.filter(x => x.emoji && x.word && x.first);
 }
 
+function pickSoundDistractors(l, count) {
+  const cfg = levelConfig();
+  const pool = [];
+  if (cfg.traps && l.sound) {
+    const traps = shuffle(soundPool().filter(x =>
+      x.ch !== l.ch && x.word.toLowerCase().indexOf(l.sound) > 0));
+    for (const x of traps) {
+      if (pool.length >= 2) break;
+      pool.push(x);
+    }
+  }
+  const all = soundPool().filter(x =>
+    x.ch !== l.ch && !pool.some(p => p.ch === x.ch));
+  // хотя бы один вариант без «спрятанного» звука, чтобы задание было решаемым
+  const clean = shuffle(all.filter(x =>
+    !cfg.traps || !l.sound || x.word.toLowerCase().indexOf(l.sound) <= 0));
+  for (const x of clean) {
+    if (pool.length >= count) break;
+    pool.push(x);
+  }
+  if (pool.length < count) {
+    for (const x of shuffle(all)) {
+      if (pool.length >= count) break;
+      if (!pool.some(p => p.ch === x.ch)) pool.push(x);
+    }
+  }
+  return pool.slice(0, count);
+}
+
 function startSound(l) {
   const id = ++flow;
   round = null;
   stage = 3;
-  soundRound = { id, correct: 0, wrong: 0, locked: false, cooldownUntil: 0 };
+  soundRound = {
+    id,
+    correct: 0,
+    wrong: 0,
+    need: 3,
+    hintAt: levelConfig().hintAt,
+    locked: false,
+    cooldownUntil: 0,
+  };
   renderSound(l);
   screenSay = { kind: 'firstSound', letter: l };
   show('sound');
@@ -1018,12 +1551,14 @@ function startSound(l) {
 
 function renderSound(l) {
   const box = $('soundOptions');
+  const cfg = levelConfig();
+  box.className = 'options' + (cfg.options === 4 ? ' four' : '');
   box.innerHTML = '';
   const target = $('soundTarget');
   target.textContent = l.ch;
   target.hidden = false; // фраза «Что начинается на эту букву» не называет букву — показываем её
 
-  const others = shuffle(soundPool().filter(x => x.ch !== l.ch)).slice(0, 2);
+  const others = pickSoundDistractors(l, cfg.options - 1);
   const opts = shuffle([l, ...others]);
   for (const o of opts) {
     const b = document.createElement('button');
@@ -1035,7 +1570,7 @@ function renderSound(l) {
     b.addEventListener('click', () => onSoundPick(o.ch, b));
     box.append(b);
   }
-  updateDots($('soundDots'), soundRound ? soundRound.correct : 0);
+  setDots($('soundDots'), soundRound ? soundRound.need : 3, soundRound ? soundRound.correct : 0);
 }
 
 async function onSoundPick(ch, btn) {
@@ -1048,13 +1583,13 @@ async function onSoundPick(ch, btn) {
     soundRound.correct++;
     btn.classList.add('right');
     document.querySelectorAll('#soundOptions .card').forEach(b => b.classList.remove('hint'));
-    updateDots($('soundDots'), soundRound.correct);
+    setDots($('soundDots'), soundRound.need, soundRound.correct);
     bumpStats(l.ch, 'right');
 
     await say('right', null, { interrupt: true });
     if (!soundRound || soundRound.id !== id) return;
 
-    if (soundRound.correct >= 3) {
+    if (soundRound.correct >= soundRound.need) {
       soundRound = null;
       nextStageOrReward();
       return;
@@ -1070,11 +1605,12 @@ async function onSoundPick(ch, btn) {
   if (Date.now() < soundRound.cooldownUntil) return;
   soundRound.cooldownUntil = Date.now() + 500;
   soundRound.wrong++;
+  lessonWrong++;
   btn.classList.add('wrong');
   setTimeout(() => btn.classList.remove('wrong'), 450);
   bumpStats(l.ch, 'wrong');
 
-  if (soundRound.wrong >= 2) {
+  if (soundRound.wrong >= soundRound.hintAt) {
     const correctBtn = [...$('soundOptions').children].find(b => b.dataset.ch === l.ch);
     if (correctBtn) correctBtn.classList.add('hint');
     await say('hint', l, { interrupt: true });
@@ -1083,12 +1619,261 @@ async function onSoundPick(ch, btn) {
   }
 }
 
+/* ================= игры ================= */
+function buildTiles(word) {
+  const letters = word.toUpperCase().split('');
+  const extra = state.settings.level >= 2 ? 3 : 2;
+  const distractors = [];
+  const similar = [];
+  for (const ch of letters) {
+    for (const s of (SIMILAR[ch] || [])) {
+      if (!letters.includes(s) && !similar.includes(s)) similar.push(s);
+    }
+  }
+  for (const s of shuffle(similar)) {
+    if (distractors.length >= extra) break;
+    distractors.push(s);
+  }
+  const pool = shuffle(ALPHABET.filter(ch => !letters.includes(ch) && !distractors.includes(ch)));
+  for (const ch of pool) {
+    if (distractors.length >= extra) break;
+    distractors.push(ch);
+  }
+  return shuffle([...letters, ...distractors]);
+}
+
+function makeGameRound() {
+  return { item: game.queue[game.index], slot: 0, wrong: 0 };
+}
+
+function openGames() {
+  stopSound();
+  cancelFlow();
+  show('games');
+}
+
+async function startGame(kind) {
+  if (!GAME_WORDS.length) return;
+  const id = ++flow;
+  stopSound();
+  game = {
+    id,
+    kind,
+    queue: shuffle(GAME_WORDS).slice(0, GAME_ROUNDS),
+    index: 0,
+    wrong: 0,
+    cooldownUntil: 0,
+    locked: true,
+    roundToken: 0,
+    betweenRounds: false,
+    round: null,
+  };
+  game.round = makeGameRound();
+  renderGameRound();
+  show(kind === 'first' ? 'first' : 'build');
+  const token = game.roundToken;
+  await Promise.race([
+    say(kind === 'first' ? 'firstPrompt' : 'buildPrompt', null, { interrupt: true }),
+    delay(6000),
+  ]);
+  if (!game || game.id !== id || game.roundToken !== token) return;
+  playGameWord();
+}
+
+function renderGameRound() {
+  if (!game) return;
+  game.betweenRounds = false;
+  if (game.kind === 'first') renderFirstGame();
+  else renderBuildGame();
+}
+
+function playGameWord() {
+  if (!game) return;
+  const id = game.id;
+  const token = ++game.roundToken;
+  game.locked = true;
+  const unlock = () => {
+    if (game && game.id === id && game.roundToken === token) game.locked = false;
+  };
+  say('word', game.round.item, { interrupt: true }).then(unlock);
+  setTimeout(unlock, 4000);
+}
+
+function renderFirstGame() {
+  const item = game.round.item;
+  const targetCh = item.word.charAt(0).toUpperCase();
+  const l = LETTER_BY_CH[targetCh];
+  if (!l) return;
+  $('firstPic').textContent = item.emoji;
+  screenSay = { kind: 'word', letter: item };
+
+  const count = clamp(levelConfig().options, 3, 4);
+  const others = pickDistractors(l, count - 1).map(ch => LETTER_BY_CH[ch]).filter(Boolean);
+  const opts = shuffle([l, ...others]);
+  const box = $('firstOptions');
+  box.className = 'options' + (count === 4 ? ' four' : '');
+  box.innerHTML = '';
+  for (const o of opts) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card';
+    b.textContent = o.ch;
+    b.dataset.ch = o.ch;
+    b.setAttribute('aria-label', `Буква ${o.ch}`);
+    b.addEventListener('click', () => onFirstPick(o.ch, b));
+    box.append(b);
+  }
+  setDots($('firstDots'), GAME_ROUNDS, game.index);
+}
+
+function renderBuildGame() {
+  const item = game.round.item;
+  $('buildPic').textContent = item.emoji;
+  $('buildModel').textContent = item.word.toUpperCase();
+  screenSay = { kind: 'word', letter: item };
+
+  const slots = $('buildSlots');
+  slots.innerHTML = '';
+  for (let i = 0; i < item.word.length; i++) {
+    const s = document.createElement('div');
+    s.className = 'slot' + (i === 0 ? ' next' : '');
+    slots.append(s);
+  }
+
+  const tray = $('buildTray');
+  tray.innerHTML = '';
+  for (const ch of buildTiles(item.word)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile';
+    b.textContent = ch;
+    b.dataset.ch = ch;
+    b.setAttribute('aria-label', `Буква ${ch}`);
+    b.addEventListener('click', () => onBuildPick(ch, b));
+    tray.append(b);
+  }
+  setDots($('buildDots'), GAME_ROUNDS, game.index);
+}
+
+async function onFirstPick(ch, btn) {
+  if (!game || game.kind !== 'first' || game.locked) return;
+  const id = game.id;
+  const correct = game.round.item.word.charAt(0).toUpperCase();
+
+  if (ch === correct) {
+    game.roundToken++;
+    game.locked = true;
+    if (btn) btn.classList.add('right');
+    await completeRound(id, 'firstDots');
+    return;
+  }
+
+  if (Date.now() < game.cooldownUntil) return;
+  game.cooldownUntil = Date.now() + 500;
+  game.wrong++;
+  game.round.wrong++;
+  if (btn) {
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+  if (game.round.wrong >= 2) {
+    const correctBtn = [...$('firstOptions').children].find(b => b.dataset.ch === correct);
+    if (correctBtn) correctBtn.classList.add('hint');
+    await say('hint', null, { interrupt: true });
+  } else {
+    await say('wrong', null, { interrupt: true });
+  }
+}
+
+async function onBuildPick(ch, btn) {
+  if (!game || game.kind !== 'build' || game.locked) return;
+  const id = game.id;
+  const item = game.round.item;
+  if (game.round.slot >= item.word.length) return;
+  const need = item.word.charAt(game.round.slot).toUpperCase();
+
+  if (ch === need) {
+    const slot = $('buildSlots').children[game.round.slot];
+    if (slot) {
+      slot.textContent = ch;
+      slot.classList.add('filled');
+      slot.classList.remove('next');
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add('right');
+    }
+    $('buildTray').querySelectorAll('.tile.hint').forEach(b => b.classList.remove('hint'));
+    game.round.slot++;
+    game.round.wrong = 0;
+    game.cooldownUntil = 0;
+
+    if (game.round.slot >= item.word.length) {
+      game.roundToken++;
+      game.locked = true;
+      await completeRound(id, 'buildDots');
+      return;
+    }
+    const next = $('buildSlots').children[game.round.slot];
+    if (next) next.classList.add('next');
+    return;
+  }
+
+  if (Date.now() < game.cooldownUntil) return;
+  game.cooldownUntil = Date.now() + 500;
+  game.wrong++;
+  game.round.wrong++;
+  if (btn) {
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+  if (game.round.wrong >= 2) {
+    const tile = [...$('buildTray').children].find(b => b.dataset.ch === need && !b.disabled);
+    if (tile) tile.classList.add('hint');
+    await say('hint', null, { interrupt: true });
+  } else {
+    await say('wrong', null, { interrupt: true });
+  }
+}
+
+async function completeRound(id, dotsId) {
+  if (!game || game.id !== id) return;
+  game.betweenRounds = true;
+  game.index++;
+  setDots($(dotsId), GAME_ROUNDS, game.index);
+  await say('right', null, { interrupt: true });
+  if (!game || game.id !== id) return;
+  await delay(450);
+  if (!game || game.id !== id) return;
+  if (game.index >= GAME_ROUNDS) { finishGame(); return; }
+  game.round = makeGameRound();
+  renderGameRound();
+  playGameWord();
+}
+
+function finishGame() {
+  if (!game) return;
+  const kind = game.kind;
+  const wrong = game.wrong;
+  game = null;
+  lastGameKind = kind;
+  const stars = wrong === 0 ? 3 : (wrong <= 2 ? 2 : 1);
+  $('gameDoneIcon').textContent = kind === 'first' ? '🔤' : '🧩';
+  $('gameDoneStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('gameDoneText').textContent = wrong === 0
+    ? 'Ни одной ошибки! Молодец!'
+    : 'Игра пройдена! Молодец!';
+  show('gameDone');
+  screenSay = { kind: 'right', letter: null };
+}
+
 /* ================= карта ================= */
 const MAP_PER_PAGE = 12;
 const MAP_PAGES = Math.ceil(ALPHABET.length / MAP_PER_PAGE);
 
 function openMap() {
   stopSound();
+  cancelFlow();
   if (!allLearned()) {
     const idx = ALPHABET.indexOf(nextLetter().ch);
     if (idx >= 0) mapPage = Math.floor(idx / MAP_PER_PAGE);
@@ -1111,8 +1896,10 @@ function renderMap() {
     b.className = 'map-cell';
     if (state.learned[ch]) b.classList.add('learned');
     if (ch === nextCh) b.classList.add('next');
-    b.innerHTML = `<span>${ch}</span>${state.learned[ch] ? '<span class="map-star">⭐</span>' : ''}`;
-    b.setAttribute('aria-label', `Буква ${ch}${state.learned[ch] ? ', выучена' : ''}`);
+    const stars = starsFor(ch);
+    const starHtml = stars ? `<span class="map-star">${'★'.repeat(stars)}</span>` : '';
+    b.innerHTML = `<span>${ch}</span>${starHtml}`;
+    b.setAttribute('aria-label', `Буква ${ch}${stars ? `, ${stars} из 3 звёзд` : ''}`);
     b.addEventListener('click', () => {
       stopSound();
       startLesson(LETTER_BY_CH[ch]);
@@ -1127,13 +1914,41 @@ function renderMap() {
 
 $('mapPrev').addEventListener('click', () => { mapPage--; renderMap(); });
 $('mapNext').addEventListener('click', () => { mapPage++; renderMap(); });
-$('mapBack').addEventListener('click', () => { stopSound(); renderStart(); show('start'); });
+$('mapBack').addEventListener('click', () => {
+  stopSound();
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
+  renderStart();
+  show('start');
+});
 $('mapSettings').addEventListener('click', () => { renderParent(); show('parent'); });
 
 /* ================= родителям ================= */
 function renderParent() {
   $('muteToggle').checked = !state.settings.muted;
   $('soundToggle').checked = state.settings.firstSound;
+  const cfg = levelConfig();
+  $('diffNow').textContent = cfg.name;
+  $('diffStatus').textContent = `${cfg.options} варианта, ${cfg.need} верных, подсказка после ${cfg.hintAt}.`;
+  document.querySelectorAll('.diff-btn').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.level) === state.settings.level);
+  });
+
+  const hard = Object.keys(state.learned).filter(ch => {
+    const s = state.stats[ch];
+    if (!s) return false;
+    const total = s.right + s.wrong;
+    return total >= 4 && s.right / total < 0.7;
+  }).sort((a, b) => {
+    const sa = state.stats[a];
+    const sb = state.stats[b];
+    return (sa.right / (sa.right + sa.wrong)) - (sb.right / (sb.right + sb.wrong));
+  }).slice(0, 5);
+
+  $('hardLetters').textContent = hard.length
+    ? 'Трудные буквы: ' + hard.join(', ')
+    : 'Трудных букв пока нет — отличная работа!';
 }
 
 $('muteToggle').addEventListener('change', e => {
@@ -1147,6 +1962,17 @@ $('soundToggle').addEventListener('change', e => {
   saveState();
 });
 
+document.querySelectorAll('.diff-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.settings.level = Number(btn.dataset.level);
+    cleanStreak = 0;
+    roughStreak = 0;
+    saveState();
+    renderParent();
+    renderStart();
+  });
+});
+
 $('testSound').addEventListener('click', () => {
   say('intro', LETTER_BY_CH['А']);
 });
@@ -1155,9 +1981,16 @@ $('resetProgress').addEventListener('click', () => {
   if (!confirm('Сбросить весь прогресс?')) return;
   state.learned = {};
   state.stats = {};
+  state.settings.level = 1;
+  cleanStreak = 0;
+  roughStreak = 0;
+  sessionLessons = 0;
+  reviewPending = false;
+  rewardMode = 'lesson';
   saveState();
   mapPage = 0;
   stopSound();
+  cancelFlow();
   renderStart();
   show('start');
 });
@@ -1208,6 +2041,8 @@ function bindHold(el, ms, action) {
 
 function init() {
   loadState();
+  ensureLevel();
+  saveState();
   renderStart();
   show('start');
 
@@ -1221,7 +2056,8 @@ function init() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     if ((document.body.dataset.screen === 'find' && round && !round.locked) ||
-        document.body.dataset.screen === 'sound') {
+        document.body.dataset.screen === 'sound' ||
+        ((document.body.dataset.screen === 'first' || document.body.dataset.screen === 'build') && game)) {
       if (screenSay) say(screenSay.kind, screenSay.letter);
     }
   });
