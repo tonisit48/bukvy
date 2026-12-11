@@ -1,11 +1,13 @@
 ﻿/* Service worker: офлайн-режим для «Букв» */
-const VERSION = 'bukvy-v10';
+const VERSION = 'bukvy-v11';
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./fonts/nunito-cyrillic.woff2",
+  "./fonts/nunito-latin.woff2",
   "voice/\u0417\u0434\u043e\u0440\u043e\u0432\u043e.mp3",
   "voice/\u041a\u0430\u043a\u043e\u0435 \u0441\u043b\u043e\u0432\u043e \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u043d\u0430 \u044d\u0442\u0443 \u0431\u0443\u043a\u0432\u0443.mp3",
   "voice/\u041c\u043e\u043b\u043e\u0434\u0435\u0446! \u0422\u044b \u0432\u044b\u0443\u0447\u0438\u043b \u043d\u043e\u0432\u0443\u044e \u0431\u0443\u043a\u0432\u0443!.mp3",
