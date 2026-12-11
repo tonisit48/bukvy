@@ -153,7 +153,11 @@
   /* ---------- первый звук ---------- */
   .card.pic{font-size:clamp(42px,11vw,64px)}
   .card .emoji{display:block}
-  .card .lbl{font-size:clamp(11px,3.2vw,15px);color:var(--muted);font-weight:600;padding-top:5px}
+  .card .lbl{
+    font-size:clamp(11px,3.2vw,15px);color:var(--muted);font-weight:600;padding-top:5px;
+    max-width:100%;line-height:1.05;text-align:center;overflow-wrap:anywhere;
+  }
+  .card.long .lbl{font-size:clamp(10px,2.6vw,12px);letter-spacing:-.02em}
 
   /* ---------- карта ---------- */
   #map{justify-content:flex-start;gap:clamp(8px,2vh,16px);padding-top:4px;overflow-y:auto}
@@ -289,6 +293,45 @@
   .tile.wrong{background:var(--bad);animation:shake .35s ease}
   .tile.hint{outline:4px solid var(--primary);outline-offset:-4px;animation:pulse 1s ease-in-out infinite}
 
+  /* ---------- игра «Стройка» ---------- */
+  #crane{justify-content:center;gap:clamp(6px,1.8vh,16px)}
+  .crane-top{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.4vw,18px);width:100%}
+  .crane-sign{
+    min-width:clamp(58px,15vw,86px);padding:6px 10px 8px;border-radius:16px;
+    background:#fff;box-shadow:0 4px 0 #00000012;
+    display:flex;flex-direction:column;align-items:center;line-height:1;
+  }
+  .crane-sign small{font-size:clamp(8px,2.2vw,10px);font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .crane-sign b{font-size:clamp(30px,8.4vw,48px);font-weight:800;color:var(--accent)}
+  .crane-machine{font-size:clamp(30px,8vw,46px);line-height:1;animation:craneBob 3s ease-in-out infinite}
+  .crane-truck{font-size:clamp(22px,6vw,34px);line-height:1;opacity:.9}
+  .crane-truck.arrive{animation:truckIn .45s ease}
+  @keyframes craneBob{50%{transform:translateY(-3px)}}
+  @keyframes truckIn{from{transform:translateX(-26px);opacity:0}to{transform:none;opacity:.9}}
+  .crane-roof{font-size:clamp(26px,7vw,40px);line-height:1;animation:pop .45s ease}
+  .crane-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(3px,.9vw,5px);max-width:min(100%,440px)}
+  .crane-cell{
+    width:clamp(20px,5.8vw,32px);aspect-ratio:1;border-radius:6px;background:#fff;
+    box-shadow:inset 0 0 0 2px #00000010;display:grid;place-items:center;
+    font-style:normal;font-size:clamp(11px,3.6vw,17px);line-height:1;
+  }
+  .crane-cell.filled{background:#fff3d6;box-shadow:inset 0 0 0 2px #ffd54f,0 2px 0 #00000010;animation:pop .3s ease}
+  .crane-wall.done .crane-cell{box-shadow:inset 0 0 0 2px #69db7c}
+  #craneBlocks{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.4vw,14px);
+    width:100%;max-width:min(100%,44vh);margin-inline:auto;
+  }
+  #craneBlocks.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #craneBlocks .card{font-size:clamp(34px,9vw,54px);border-radius:22px;border-width:5px}
+  #craneBlocks .card.picked{animation:pickUp .32s ease forwards;pointer-events:none}
+  #craneBlocks .card.wrong{position:relative}
+  #craneBlocks .card.wrong::after{
+    content:"💨";position:absolute;left:50%;bottom:4%;transform:translateX(-50%);
+    font-size:clamp(16px,4.6vw,24px);animation:dust .45s ease forwards;
+  }
+  @keyframes pickUp{to{transform:translateY(-34px) scale(.55);opacity:0}}
+  @keyframes dust{from{opacity:.9;transform:translate(-50%,0) scale(.6)}to{opacity:0;transform:translate(-50%,-20px) scale(1.25)}}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   }
@@ -304,6 +347,11 @@
     .options.grid4{max-width:min(100%,60vh)}
     .options.grid4 .card{border-radius:14px;font-size:clamp(22px,7vw,40px)}
     .card.pic{font-size:clamp(30px,8vh,44px)}
+    .card .lbl{font-size:clamp(9px,2.6vh,11px);padding-top:0}
+    .card.long .lbl{font-size:clamp(8px,2.2vh,10px)}
+    #sound .options{max-width:min(100%,68vh)}
+    #sound .options.four{max-width:min(100%,50vh)}
+    #sound .card.pic{font-size:clamp(26px,6.5vh,36px)}
     .dots span{width:10px;height:10px}
     #games{gap:8px;padding-top:0}
     .game-card{flex-direction:row;padding:10px 16px;gap:14px;text-align:left}
@@ -322,6 +370,21 @@
     #gameDone .star{display:none}
     #gameDone .reward-letter{font-size:clamp(28px,10vh,48px)}
     #gameDone .reward-text{font-size:clamp(16px,4.6vh,22px)}
+    #crane{gap:4px}
+    #crane .repeat{width:38px;height:38px;font-size:18px}
+    .crane-top{gap:8px}
+    .crane-sign{min-width:44px;padding:4px 8px 6px;border-radius:12px}
+    .crane-sign small{font-size:8px}
+    .crane-sign b{font-size:26px}
+    .crane-machine{font-size:26px}
+    .crane-truck{font-size:20px}
+    .crane-roof{font-size:22px}
+    .crane-wall{gap:3px}
+    .crane-cell{width:clamp(14px,3.8vh,22px);border-radius:4px;font-size:clamp(9px,2.8vh,13px)}
+    #craneBlocks{max-width:min(100%,66vh);gap:6px}
+    #craneBlocks .card{font-size:clamp(20px,6.4vh,32px);border-width:4px;border-radius:14px}
+    #craneBlocks .card .lbl{font-size:clamp(8px,2.2vh,10px);padding-top:0}
+    #craneBlocks .card.long .lbl{font-size:clamp(7px,2vh,9px)}
   }
 </style>
 </head>
@@ -423,6 +486,11 @@
     <span class="game-card-title">Собери слово</span>
     <span class="game-card-sub">Собери слово из букв</span>
   </button>
+  <button class="game-card" id="gameCraneBtn" type="button">
+    <span class="game-card-icon">🏗️</span>
+    <span class="game-card-title">Стройка</span>
+    <span class="game-card-sub">Подними блоки, где слово начинается на букву</span>
+  </button>
 </section>
 
 <!-- Игра: какая буква первая -->
@@ -443,6 +511,20 @@
   <div class="slots" id="buildSlots"></div>
   <div class="letter-tray" id="buildTray"></div>
   <div class="dots" id="buildDots" aria-hidden="true"></div>
+</section>
+
+<!-- Игра: стройка -->
+<section id="crane" class="screen">
+  <button class="repeat" type="button" data-repeat aria-label="Повторить">🔊</button>
+  <div class="crane-top">
+    <div class="crane-sign"><small>Буква</small><b id="craneLetter">А</b></div>
+    <div class="crane-machine" aria-hidden="true">🏗️</div>
+    <div class="crane-truck" id="craneTruck" aria-hidden="true">🚛</div>
+  </div>
+  <div class="crane-roof" id="craneRoof" hidden aria-hidden="true">🏠</div>
+  <div class="crane-wall" id="craneWall" aria-hidden="true"></div>
+  <div id="craneBlocks"></div>
+  <div class="dots" id="craneDots" aria-hidden="true"></div>
 </section>
 
 <!-- Игра: готово -->
@@ -554,6 +636,40 @@ const LETTERS = [
   { ch: 'Я', sound: 'я', word: 'яблоко', emoji: '🍎', first: false },
 ];
 
+/* 5 слов для «Первого звука»: первое слово — текущее, с готовой озвучкой */
+const SOUND_WORDS = {
+  'А': [['арбуз', '🍉'], ['ананас', '🍍'], ['автобус', '🚌'], ['апельсин', '🍊'], ['акула', '🦈']],
+  'Б': [['банан', '🍌'], ['бабочка', '🦋'], ['барабан', '🥁'], ['бант', '🎀'], ['батон', '🥖']],
+  'В': [['виноград', '🍇'], ['вишня', '🍒'], ['велосипед', '🚲'], ['волк', '🐺'], ['варежка', '🧤']],
+  'Г': [['гриб', '🍄'], ['груша', '🍐'], ['гитара', '🎸'], ['глаз', '👁️'], ['гора', '⛰️']],
+  'Д': [['дом', '🏠'], ['дыня', '🍈'], ['дождь', '🌧️'], ['дерево', '🌳'], ['дверь', '🚪']],
+  'Ж': [['жук', '🐞'], ['жираф', '🦒'], ['жаба', '🐸'], ['жилет', '🦺'], ['желе', '🍮']],
+  'З': [['зебра', '🦓'], ['заяц', '🐰'], ['звезда', '⭐'], ['зонт', '☂️'], ['зуб', '🦷']],
+  'И': [['игрушка', '🧸'], ['индюк', '🦃'], ['ириска', '🍬'], ['инопланетянин', '👽'], ['игуана', '🦎']],
+  'Й': [['йогурт', '🥣'], ['йо-йо', '🪀'], ['йод', '🧴'], ['йога', '🧘'], ['йорк', '🐕']],
+  'К': [['кот', '🐱'], ['кит', '🐋'], ['коза', '🐐'], ['курица', '🐔'], ['книга', '📚']],
+  'Л': [['лиса', '🦊'], ['лук', '🧅'], ['лев', '🦁'], ['лошадь', '🐴'], ['лампа', '💡']],
+  'М': [['мяч', '⚽'], ['мышь', '🐭'], ['морковь', '🥕'], ['машина', '🚗'], ['медведь', '🐻']],
+  'Н': [['нос', '👃'], ['ножницы', '✂️'], ['носорог', '🦏'], ['нога', '🦵'], ['нитка', '🧵']],
+  'О': [['облако', '☁️'], ['остров', '🏝️'], ['олень', '🦌'], ['огурец', '🥒'], ['обезьяна', '🐒']],
+  'П': [['пингвин', '🐧'], ['поезд', '🚂'], ['пицца', '🍕'], ['помидор', '🍅'], ['попугай', '🦜']],
+  'Р': [['рыба', '🐟'], ['роза', '🌹'], ['ракета', '🚀'], ['робот', '🤖'], ['рука', '🖐️']],
+  'С': [['солнце', '☀️'], ['сыр', '🧀'], ['слон', '🐘'], ['самолёт', '✈️'], ['сова', '🦉']],
+  'Т': [['торт', '🎂'], ['тыква', '🎃'], ['тигр', '🐯'], ['телефон', '📱'], ['трактор', '🚜']],
+  'У': [['улитка', '🐌'], ['утка', '🦆'], ['уши', '👂'], ['удочка', '🎣'], ['улыбка', '😊']],
+  'Ф': [['фонарь', '🔦'], ['фламинго', '🦩'], ['флаг', '🚩'], ['футболка', '👕'], ['фейерверк', '🎆']],
+  'Х': [['хлеб', '🍞'], ['хомяк', '🐹'], ['хрюшка', '🐷'], ['хлопушка', '🎉'], ['художник', '🎨']],
+  'Ц': [['цыплёнок', '🐤'], ['цветок', '🌸'], ['цирк', '🎪'], ['царь', '👑'], ['цифра', '🔢']],
+  'Ч': [['часы', '⏰'], ['чашка', '☕'], ['черепаха', '🐢'], ['чемодан', '🧳'], ['чеснок', '🧄']],
+  'Ш': [['шар', '🎈'], ['шапка', '🧢'], ['шоколад', '🍫'], ['шорты', '🩳'], ['шарф', '🧣']],
+  'Щ': [['щенок', '🐶'], ['щука', '🐠'], ['щи', '🍲'], ['щётка', '🖌️'], ['щит', '🛡️']],
+  'Э': [['эскимо', '🍦'], ['электричка', '🚆'], ['экскаватор', '🏗️'], ['эхо', '📢'], ['эльф', '🧝']],
+};
+for (const l of LETTERS) {
+  const list = SOUND_WORDS[l.ch];
+  if (list) l.words = list.map(([word, emoji]) => ({ word, emoji }));
+}
+
 const LETTER_BY_CH = Object.fromEntries(LETTERS.map(l => [l.ch, l]));
 const ALPHABET = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'.split('');
 const ORDER = [
@@ -614,6 +730,7 @@ const GRID_CELLS = 12;
 const GRID_TARGETS = 4;
 const SESSION_LIMIT = 5;
 const GAME_ROUNDS = 4;
+const CRANE_ROUNDS = 4;
 
 /* Слова с отдельной озвучкой для игр */
 const GAME_WORDS = [
@@ -656,6 +773,7 @@ let reviewQueue = [];
 let reviewIndex = 0;
 let rewardMode = 'lesson';
 let game = null;
+let crane = null;
 let lastGameKind = 'first';
 
 /* ================= утилиты ================= */
@@ -862,7 +980,7 @@ function show(id) {
   for (const s of screens) s.classList.toggle('active', s.id === id);
   document.body.dataset.screen = id;
   const showMenu = (id === 'start' || id === 'find' || id === 'sound' || id === 'reward' ||
-    id === 'first' || id === 'build');
+    id === 'first' || id === 'build' || id === 'crane');
   const mb = document.getElementById('menuBtn');
   if (mb) mb.hidden = !showMenu;
 }
@@ -872,6 +990,7 @@ function cancelFlow() {
   round = null;
   soundRound = null;
   game = null;
+  crane = null;
   stage = 0;
 }
 
@@ -1298,6 +1417,7 @@ $('gamesBack').addEventListener('click', () => {
 });
 $('gameFirstBtn').addEventListener('click', () => startGame('first'));
 $('gameBuildBtn').addEventListener('click', () => startGame('build'));
+$('gameCraneBtn').addEventListener('click', () => startGame('crane'));
 $('gameAgain').addEventListener('click', () => startGame(lastGameKind));
 $('gameToGames').addEventListener('click', () => {
   stopSound();
@@ -1530,18 +1650,37 @@ function pickSoundDistractors(l, count) {
   return pool.slice(0, count);
 }
 
+function soundWords(l) {
+  return (l.words && l.words.length) ? l.words : [{ word: l.word, emoji: l.emoji }];
+}
+
+function currentSoundWord(l) {
+  if (!soundRound || !soundRound.words || !soundRound.words.length) return soundWords(l)[0];
+  return soundRound.words[soundRound.wordIndex] || soundRound.words[soundRound.words.length - 1];
+}
+
 function startSound(l) {
   const id = ++flow;
   round = null;
   stage = 3;
+  const allWords = soundWords(l);
+  const fresh = allWords.length > 1 ? allWords.slice(1) : allWords;
+  const first = fresh[Math.floor(Math.random() * fresh.length)] || allWords[0];
+  const rest = shuffle([
+    ...fresh.filter(w => w !== first),
+    ...(allWords.length > 1 ? [allWords[0]] : []),
+  ]).slice(0, 2);
+  const roundWords = [first, ...rest];
   soundRound = {
     id,
     correct: 0,
     wrong: 0,
-    need: 3,
+    need: Math.min(3, roundWords.length),
     hintAt: levelConfig().hintAt,
     locked: false,
     cooldownUntil: 0,
+    words: roundWords,
+    wordIndex: 0,
   };
   renderSound(l);
   screenSay = { kind: 'firstSound', letter: l };
@@ -1558,14 +1697,17 @@ function renderSound(l) {
   target.textContent = l.ch;
   target.hidden = false; // фраза «Что начинается на эту букву» не называет букву — показываем её
 
+  const roundWord = currentSoundWord(l);
+  const targetEntry = { ch: l.ch, word: roundWord.word, emoji: roundWord.emoji };
   const others = pickSoundDistractors(l, cfg.options - 1);
-  const opts = shuffle([l, ...others]);
+  const opts = shuffle([targetEntry, ...others]);
   for (const o of opts) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card pic';
     b.dataset.ch = o.ch;
     b.innerHTML = `<span class="emoji">${o.emoji}</span><span class="lbl">${o.word}</span>`;
+    b.classList.toggle('long', o.word.length > 9);
     b.setAttribute('aria-label', o.word);
     b.addEventListener('click', () => onSoundPick(o.ch, b));
     box.append(b);
@@ -1597,6 +1739,7 @@ async function onSoundPick(ch, btn) {
     await delay(350);
     if (!soundRound || soundRound.id !== id) return;
     soundRound.locked = false;
+    soundRound.wordIndex++;
     renderSound(l);
     say('firstSound', l, { interrupt: true });
     return;
@@ -1653,6 +1796,10 @@ function openGames() {
 }
 
 async function startGame(kind) {
+  if (kind === 'crane') {
+    startCraneGame();
+    return;
+  }
   if (!GAME_WORDS.length) return;
   const id = ++flow;
   stopSound();
@@ -1865,6 +2012,188 @@ function finishGame() {
     : 'Игра пройдена! Молодец!';
   show('gameDone');
   screenSay = { kind: 'right', letter: null };
+}
+
+/* ================= игра «Стройка» ================= */
+function craneTargets() {
+  return state.settings.level >= 2 ? 3 : 2;
+}
+
+function craneBlockCount() {
+  return state.settings.level === 1 ? 4 : 6;
+}
+
+function startCraneGame() {
+  const id = ++flow;
+  stopSound();
+  const targets = craneTargets();
+  crane = {
+    id,
+    roundIndex: 0,
+    round: null,
+    wrong: 0,
+    used: new Set(),
+    lastLetter: '',
+    targetCount: targets,
+    blockCount: craneBlockCount(),
+    totalRounds: CRANE_ROUNDS,
+    wallIndex: 0,
+    totalWall: targets * CRANE_ROUNDS,
+    roundFound: 0,
+    roundWrong: 0,
+    locked: false,
+    cooldownUntil: 0,
+  };
+  buildCraneWall(crane.totalWall);
+  renderCraneRound();
+  show('crane');
+  screenSay = { kind: 'firstSound', letter: crane.round.letter };
+  say('firstSound', crane.round.letter, { interrupt: true });
+}
+
+function buildCraneWall(total) {
+  const wall = $('craneWall');
+  wall.innerHTML = '';
+  wall.classList.remove('done');
+  $('craneRoof').hidden = true;
+  for (let i = 0; i < total; i++) {
+    const cell = document.createElement('i');
+    cell.className = 'crane-cell';
+    wall.append(cell);
+  }
+}
+
+function makeCraneRound() {
+  let pool = LETTERS.filter(x => x.first && x.words && x.words.length);
+  if (crane.lastLetter) {
+    const alt = pool.filter(x => x.ch !== crane.lastLetter);
+    if (alt.length) pool = alt;
+  }
+  const l = pick(pool);
+  crane.lastLetter = l.ch;
+
+  const allWords = soundWords(l);
+  let fresh = allWords.filter(w => !crane.used.has(l.ch + '|' + w.word));
+  if (fresh.length < crane.targetCount) {
+    for (const w of allWords) crane.used.delete(l.ch + '|' + w.word);
+    fresh = allWords.slice();
+  }
+  const targets = shuffle(fresh).slice(0, crane.targetCount);
+  for (const w of targets) crane.used.add(l.ch + '|' + w.word);
+
+  const distractors = pickSoundDistractors(l, crane.blockCount - crane.targetCount)
+    .map(x => ({ ch: x.ch, word: x.word, emoji: x.emoji, correct: false }));
+
+  const blocks = shuffle([
+    ...targets.map(w => ({ ch: l.ch, word: w.word, emoji: w.emoji, correct: true })),
+    ...distractors,
+  ]);
+  return { letter: l, blocks, correctCount: targets.length };
+}
+
+function renderCraneRound() {
+  if (!crane) return;
+  const round = makeCraneRound();
+  crane.round = round;
+  crane.roundFound = 0;
+  crane.roundWrong = 0;
+  crane.locked = false;
+  crane.cooldownUntil = 0;
+
+  $('craneLetter').textContent = round.letter.ch;
+  screenSay = { kind: 'firstSound', letter: round.letter };
+  setDots($('craneDots'), crane.totalRounds, crane.roundIndex);
+
+  const box = $('craneBlocks');
+  box.className = round.blocks.length === 6 ? 'grid3' : '';
+  box.innerHTML = '';
+  for (const block of round.blocks) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card pic';
+    b.dataset.correct = block.correct ? '1' : '0';
+    b.innerHTML = `<span class="emoji">${block.emoji}</span><span class="lbl">${block.word}</span>`;
+    b.classList.toggle('long', block.word.length > 9);
+    b.setAttribute('aria-label', block.word);
+    b.addEventListener('click', () => onCranePick(block, b));
+    box.append(b);
+  }
+
+  const truck = $('craneTruck');
+  truck.classList.remove('arrive');
+  void truck.offsetWidth;
+  truck.classList.add('arrive');
+}
+
+function fillCraneWall(emoji) {
+  const cell = $('craneWall').children[crane.wallIndex];
+  if (!cell) return;
+  cell.textContent = emoji;
+  cell.classList.add('filled');
+  crane.wallIndex++;
+}
+
+async function onCranePick(block, btn) {
+  if (!crane || crane.locked) return;
+  const id = crane.id;
+
+  if (block.correct) {
+    btn.disabled = true;
+    btn.classList.remove('hint');
+    btn.classList.add('picked');
+    crane.roundFound++;
+    fillCraneWall(block.emoji);
+
+    if (crane.roundFound < crane.round.correctCount) return;
+
+    crane.locked = true;
+    await say('right', null, { interrupt: true });
+    if (!crane || crane.id !== id) return;
+
+    crane.roundIndex++;
+    if (crane.roundIndex >= crane.totalRounds) {
+      $('craneWall').classList.add('done');
+      $('craneRoof').hidden = false;
+      await delay(900);
+      if (!crane || crane.id !== id) return;
+      finishCrane();
+      return;
+    }
+    renderCraneRound();
+    say('firstSound', crane.round.letter, { interrupt: true });
+    return;
+  }
+
+  if (Date.now() < crane.cooldownUntil) return;
+  crane.cooldownUntil = Date.now() + 600;
+  crane.wrong++;
+  crane.roundWrong++;
+  btn.classList.add('wrong');
+  setTimeout(() => btn.classList.remove('wrong'), 450);
+
+  if (crane.roundWrong >= levelConfig().hintAt) {
+    const hint = [...$('craneBlocks').children].find(b => b.dataset.correct === '1' && !b.disabled);
+    if (hint) hint.classList.add('hint');
+    await say('hint', null, { interrupt: true });
+  } else {
+    await say('wrong', null, { interrupt: true });
+  }
+}
+
+function finishCrane() {
+  if (!crane) return;
+  const wrong = crane.wrong;
+  crane = null;
+  lastGameKind = 'crane';
+  const stars = wrong === 0 ? 3 : (wrong <= 2 ? 2 : 1);
+  $('gameDoneIcon').textContent = '🏗️';
+  $('gameDoneStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('gameDoneText').textContent = wrong === 0
+    ? 'Ни одной ошибки! Стройка готова!'
+    : 'Стройка готова! Молодец!';
+  show('gameDone');
+  screenSay = { kind: 'right', letter: null };
+  say('right', null, { interrupt: true });
 }
 
 /* ================= карта ================= */
